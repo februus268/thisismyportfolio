@@ -1,37 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta
-      name="description"
-      content="Ngô Võ Công Quyến — Information Technology Student at University of Technology and Education (UTE). Portfolio showcasing projects, programming skills, and development journey."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const theme = localStorage.getItem("portfolio-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <title>Ngô Võ Công Quyến · Software Engineering Portfolio</title>
+    <meta name="description" content="Software engineering portfolio of Ngô Võ Công Quyến, an IT student at HCMUTE and the developer behind Utelity and VietGoo." />
     <meta name="author" content="Ngô Võ Công Quyến" />
-    <meta
-      property="og:title"
-      content="Ngô Võ Công Quyến — IT Student & Developer"
-    />
-    <meta
-      property="og:description"
-      content="Portfolio of Ngô Võ Công Quyến — First-year IT student at UTE. C++, Python, Algorithms, Systems."
-    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#18191b" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ngô Võ Công Quyến · Software Engineering Portfolio" />
+    <meta property="og:description" content="Utelity, VietGoo and the software engineering work of an IT student at HCMUTE." />
+    <meta property="og:url" content="https://portfolio.congquyennv123.workers.dev/" />
+    <meta property="og:image" content="https://portfolio.congquyennv123.workers.dev/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://portfolio.congquyennv123.workers.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.cdnfonts.com/css/sf-pro-display"
-      rel="stylesheet"
-    />
-    <title>februus.268 — Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/taste/motion/motion.css" />
+    <script>
+      document.documentElement.classList.add("m-enter");
+      setTimeout(() => document.documentElement.classList.add("m-enter-done"), 700);
+    </script>
   </head>
   <body>
+    <!-- Software portfolio · Graphite and orange · Host Grotesk · centred hero · word highlight -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

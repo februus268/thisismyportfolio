@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Utelity event pipeline</title>
+  <script>
+    if (window.parent !== window) {
+      try {
+        const host = window.parent.document.documentElement;
+        const syncTheme = () => {
+          const theme = host.dataset.theme;
+          document.documentElement.style.colorScheme = theme === 'light' || theme === 'dark' ? theme : '';
+        };
+        const themeObserver = new MutationObserver(syncTheme);
+        const observeTheme = () => {
+          syncTheme();
+          themeObserver.observe(host, { attributeFilter: ['data-theme'] });
+        };
+        observeTheme();
+        window.addEventListener('pageshow', observeTheme);
+        window.addEventListener('pagehide', () => themeObserver.disconnect());
+      } catch {
+        // A cross-origin embed uses its own color scheme preference.
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --surface: light-dark(#fffefa, #222427);
+      --tile: light-dark(#f7f6f2, #1a1b1d);
+      --ink: light-dark(#18191b, #eff0f1);
+      --muted: light-dark(#605b53, #b2b3b6);
+      --line: light-dark(#dfdbd1, #47494d);
+      --accent: light-dark(#a93217, #ff896f);
+      --focus: light-dark(#f9e8df, #3c2927);
+      background: var(--surface);
+      color: var(--ink);
+      font: 14px/1.45 system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    .app { min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 15px; }
+    h1, p { margin: 0; }
+    .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; }
+    h1 { min-width: 0; font-size: 16px; letter-spacing: -.025em; font-weight: 680; }
+    button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; background: var(--tile); font: 650 12px system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+    button:not([aria-disabled="true"]):hover { background: var(--focus); }
+    button:not([aria-disabled="true"]):active { transform: translateY(1px); }
+    button[aria-disabled="true"] { cursor: default; color: var(--muted); }
+    button[hidden] { display: none; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .feed { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+    .route {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      list-style: none;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+    }
+    .stage {
+      position: relative;
+      padding: 9px;
+      min-height: 111px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--tile);
+      transition: background-color 200ms, border-color 200ms;
+    }
+    .stage:not(:last-child)::after { content: ""; position: absolute; width: 9px; height: 1px; right: -9px; top: 50%; background: var(--line); }
+    .stage .indicator { display: grid; place-items: center; width: 19px; height: 19px; margin-bottom: 7px; border: 1px solid var(--line); border-radius: 50%; font: 11px/1 ui-monospace, monospace; color: var(--muted); }
+    .stage strong { display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.2; }
+    .stage p { color: var(--muted); font-size: 11px; overflow-wrap: break-word; }
+    .stage[data-state="running"] { border-color: var(--accent); background: var(--focus); }
+    .stage[data-state="running"] .indicator { border-color: var(--accent); color: var(--accent); animation: pulse 700ms ease-in-out infinite alternate; }
+    .stage[data-state="done"] .indicator { border-color: var(--accent); color: var(--accent); }
+    .stage[data-state="done"]::after { background: var(--accent); }
+    .status { min-height: 2.8em; color: var(--muted); font-size: 11px; }
+    @keyframes pulse { to { box-shadow: 0 0 0 3px var(--focus); opacity: .6; } }
+    @media (max-width: 414px) {
+      .app { padding: 12px; }
+      .route { grid-template-columns: 1fr; gap: 5px; }
+      .stage { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; min-height: 0; padding: 6px 8px; }
+      .stage .indicator { grid-row: span 2; align-self: center; margin: 0; }
+      .stage strong { margin: 0; }
+      .stage:not(:last-child)::after { width: 1px; height: 6px; top: auto; bottom: -6px; right: auto; left: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      button:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="demo-head">
+      <h1>How Utelity gets its events</h1>
+      <button type="button" id="run" aria-controls="pipeline" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg>
+        <span>Run pipeline</span>
+      </button>
+    </div>
+    <div class="feed">
+      <ol class="route" id="pipeline">
+        <li class="stage" data-result="Campus events and eligible Facebook posts collected.">
+          <span class="indicator" aria-hidden="true">1</span><strong>Collect events</strong><p>University &amp; Facebook</p>
+        </li>
+        <li class="stage" data-result="Python combines events on a GitHub Actions schedule.">
+          <span class="indicator" aria-hidden="true">2</span><strong>Build the feed</strong><p>Python · GitHub Actions</p>
+        </li>
+        <li class="stage" data-result="Cloudflare Workers serves the feed stored in KV.">
+          <span class="indicator" aria-hidden="true">3</span><strong>Serve the feed</strong><p>Workers · KV</p>
+        </li>
+        <li class="stage" data-result="Utelity shows events and updates the unread badge.">
+          <span class="indicator" aria-hidden="true">4</span><strong>Show events</strong><p>Browser extension</p>
+        </li>
+      </ol>
+      <p class="status" role="status">Cached results or a fallback API keep the feed available if the main request fails.</p>
+    </div>
+  </main>
+  <script>
+    const run = document.querySelector('#run');
+    const label = run.querySelector('span');
+    const steps = Array.from(document.querySelectorAll('.stage'));
+    const status = document.querySelector('.status');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let busy = false;
+
+    function setStage(stage, index, state) {
+      stage.dataset.state = state;
+      stage.querySelector('.indicator').textContent = state === 'done' ? '✓' : String(index + 1);
+      if (state === 'running') stage.setAttribute('aria-current', 'step');
+      else stage.removeAttribute('aria-current');
+    }
+
+    run.hidden = false;
+    run.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      run.setAttribute('aria-disabled', 'true');
+      label.textContent = 'Running…';
+      steps.forEach((stage, index) => setStage(stage, index, 'idle'));
+
+      for (const [index, stage] of steps.entries()) {
+        setStage(stage, index, 'running');
+        if (!reduceMotion.matches) {
+          await new Promise(resolve => setTimeout(resolve, 560));
+        }
+        setStage(stage, index, 'done');
+        status.textContent = stage.dataset.result;
+      }
+
+      status.textContent = 'Events are ready. A local cache and fallback API handle feed outages.';
+      label.textContent = 'Replay pipeline';
+      run.removeAttribute('aria-disabled');
+      busy = false;
+    });
+  </script>
+</body>
+</html>

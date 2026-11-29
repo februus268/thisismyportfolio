@@ -1,174 +1,144 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { useActiveSection } from "../hooks/useAnimations";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
 
-const navLinks = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
-];
+const sections = [
+  ["#projects", "Projects"],
+  ["#experience", "Experience"],
+  ["#skills", "Skills"],
+  ["#contact", "Contact"],
+] as const;
 
-const sectionIds = navLinks.map((l) => l.id);
+const choices = [
+  { value: "system", label: "System", Icon: Monitor },
+  { value: "light", label: "Light", Icon: Sun },
+  { value: "dark", label: "Dark", Icon: Moon },
+] as const;
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const activeId = useActiveSection(sectionIds);
+type Theme = (typeof choices)[number]["value"];
+const themeKey = "portfolio-theme";
+
+function readTheme(value: string | null | undefined): Theme {
+  return value === "light" || value === "dark" ? value : "system";
+}
+
+function ThemePicker() {
+  const [theme, setTheme] = useState(() => readTheme(document.documentElement.dataset.theme));
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false);
+    const sync = (event: StorageEvent) => {
+      if (event.key === themeKey || event.key === null) setTheme(readTheme(event.newValue));
     };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   }, []);
 
-  const scrollTo = (id: string) => {
-    setMobileOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => {
+    if (theme === "system") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  function selectTheme(value: Theme) {
+    setTheme(value);
+    try {
+      if (value === "system") localStorage.removeItem(themeKey);
+      else localStorage.setItem(themeKey, value);
+    } catch {
+      // The current tab still works when browser storage is unavailable.
+    }
+  }
 
   return (
-    <motion.header
-      initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-bg-primary/95 backdrop-blur-md border-b border-border py-4 sm:py-5 shadow-sm"
-          : "bg-transparent py-5 sm:py-7 md:py-8"
-      }`}
-    >
-      <nav className="container-wide flex items-center justify-between">
-        {/* Brand */}
-        <motion.button
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="font-display font-semibold text-[1.25rem] sm:text-[1.5rem] md:text-[1.8rem] tracking-tight text-text-primary hover:text-accent transition-colors cursor-pointer"
-        >
-          februus268
-        </motion.button>
+    <fieldset className="theme-picker">
+      <legend className="sr-only">Color theme</legend>
+      {choices.map(({ value, label, Icon }) => (
+        <label key={value} title={label}>
+          <input
+            type="radio"
+            aria-label={label}
+            name="portfolio-theme"
+            value={value}
+            checked={theme === value}
+            onChange={() => selectTheme(value)}
+          />
+          <span><Icon size={16} aria-hidden="true" /><span className="sr-only">{label}</span></span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
 
-        {/* Desktop nav links */}
-        <ul className="hidden md:flex items-center gap-6 lg:gap-10 xl:gap-14">
-          {navLinks.map((link) => {
-            const isActive = activeId === link.id;
-            return (
-              <li key={link.id} className="relative">
-                <motion.button
-                  onClick={() => scrollTo(link.id)}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.96 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                  className={`group relative py-2 text-[15px] lg:text-[16px] font-medium transition-colors duration-200 cursor-pointer ${
-                    isActive
-                      ? "text-text-primary"
-                      : "text-text-muted hover:text-text-primary"
-                  }`}
-                >
-                  {link.label}
-                  {isActive ? (
-                    <motion.span
-                      layoutId="active-nav-underline"
-                      className="absolute -bottom-0.5 left-0 right-0 h-[2.5px] rounded-full"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, var(--color-accent), var(--color-violet))",
-                      }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                    />
-                  ) : (
-                    <span className="absolute -bottom-0.5 left-0 right-0 h-[2.5px] rounded-full bg-border scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-                  )}
-                </motion.button>
-              </li>
-            );
-          })}
-        </ul>
+export default function Navbar() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-        {/* Mobile toggle button */}
-        <motion.button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          whileTap={{ scale: 0.9 }}
-          className="md:hidden p-2.5 -mr-2 rounded-lg text-text-primary cursor-pointer"
-          aria-label="Toggle menu"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            {mobileOpen ? (
-              <motion.span
-                key="x"
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="block"
-              >
-                <X size={26} />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="menu"
-                initial={{ rotate: 90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: -90, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="block"
-              >
-                <Menu size={26} />
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.button>
-      </nav>
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 761px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) dialog.current?.close();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
 
-      {/* Mobile dropdown */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="md:hidden bg-bg-primary border-b border-border overflow-hidden"
+  function openMenu() {
+    dialog.current?.showModal();
+    setMenuOpen(true);
+  }
+
+  return (
+    <header className="site-header nav-centre">
+      <div className="wrap nav-inner">
+        <a href="#home" className="brand" aria-label="Ngô Võ Công Quyến, home">
+          <span className="brand-mark" aria-hidden="true">Q<span>.</span></span>
+          <span className="brand-name" aria-hidden="true">Quyến Ngô</span>
+        </a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {sections.map(([href, label]) => (
+            <a href={href} className="m-link m-link--bare" key={href}>{label}</a>
+          ))}
+        </nav>
+        <div className="nav-tools">
+          <ThemePicker />
+          <button
+            className="menu-toggle icon-button"
+            type="button"
+            ref={menuButton}
+            aria-label="Open menu"
+            aria-controls="mobile-menu"
+            aria-expanded={menuOpen}
+            onClick={openMenu}
           >
-            <div className="container-wide py-7 space-y-2">
-              {navLinks.map((link, i) => (
-                <motion.button
-                  key={link.id}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05, duration: 0.3 }}
-                  onClick={() => scrollTo(link.id)}
-                  className={`w-full text-left px-4 py-4 rounded-lg text-lg font-medium transition-colors cursor-pointer flex items-center justify-between ${
-                    activeId === link.id
-                      ? "text-accent bg-accent-soft/60"
-                      : "text-text-secondary hover:text-text-primary"
-                  }`}
-                >
-                  <span>{link.label}</span>
-                  {activeId === link.id && (
-                    <span className="w-2 h-2 rounded-full bg-accent" />
-                  )}
-                </motion.button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+            <Menu size={21} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <dialog
+        ref={dialog}
+        id="mobile-menu"
+        className="mobile-menu"
+        aria-label="Main navigation"
+        onClose={() => {
+          setMenuOpen(false);
+          menuButton.current?.focus({ preventScroll: true });
+        }}
+      >
+        <div className="wrap mobile-menu-inner">
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Close menu"
+            onClick={() => dialog.current?.close()}
+          >
+            <X size={23} aria-hidden="true" />
+          </button>
+          <nav aria-label="Mobile navigation">
+            {sections.map(([href, label]) => (
+              <a href={href} key={href} onClick={() => dialog.current?.close()}>{label}</a>
+            ))}
+          </nav>
+        </div>
+      </dialog>
+    </header>
   );
 }
