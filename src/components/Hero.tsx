@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import OrbitRelay from "./OrbitRelay";
+import MoonRover from "./MoonRover";
 
 export default function Hero() {
   return (
@@ -18,7 +18,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <OrbitRelay />
+        <MoonRover />
       </div>
     </section>
   );
