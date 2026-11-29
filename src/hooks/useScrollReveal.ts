@@ -3,36 +3,40 @@ import { useEffect } from "react";
 export function useScrollReveal() {
   useEffect(() => {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window)) return;
 
-    const targets = Array.from(document.querySelectorAll("[data-reveal]"))
-      .filter((element) => element.getBoundingClientRect().top > window.innerHeight + 24);
+    const targets = document.querySelectorAll("[data-reveal]");
 
     const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        target.classList.replace("reveal-pending", "reveal-in");
-        observer.unobserve(target);
-      }
-    }, { rootMargin: "0px 0px 24px 0px" });
+      for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
+        if (!isIntersecting) {
+          target.classList.remove("reveal-in", "reveal-from-top");
+          continue;
+        }
 
-    for (const target of targets) {
-      target.classList.add("reveal-pending");
-      observer.observe(target);
-    }
+        target.classList.toggle("reveal-from-top", boundingClientRect.top < (rootBounds?.top ?? 0));
+        target.classList.add("reveal-in");
+      }
+    }, { rootMargin: "-48px 0px 16px" });
 
     function clearReveal() {
       observer.disconnect();
-      for (const target of targets) target.classList.remove("reveal-pending", "reveal-in");
+      for (const target of targets) target.classList.remove("reveal-in", "reveal-from-top");
     }
 
-    function onMotionChange() {
-      if (reducedMotion.matches) clearReveal();
+    function syncMotionPreference() {
+      if (reducedMotion.matches) {
+        clearReveal();
+        return;
+      }
+
+      for (const target of targets) observer.observe(target);
     }
 
-    reducedMotion.addEventListener("change", onMotionChange);
+    syncMotionPreference();
+    reducedMotion.addEventListener("change", syncMotionPreference);
     return () => {
-      reducedMotion.removeEventListener("change", onMotionChange);
+      reducedMotion.removeEventListener("change", syncMotionPreference);
       clearReveal();
     };
   }, []);

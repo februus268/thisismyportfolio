@@ -3,17 +3,17 @@ import { Braces, Cloud, Sparkles } from "lucide-react";
 const interests = [
   {
     title: "Software development",
-    description: "Building tools for real needs and practicing problem-solving through competitive programming.",
+    description: "Practicing programming and problem-solving through personal projects and competitive programming.",
     Icon: Braces,
   },
   {
     title: "Cloud infrastructure",
-    description: "Exploring deployment, CI/CD and how services run on AWS and Cloudflare.",
+    description: "Learning cloud and deployment fundamentals through AWS labs and small projects on Cloudflare.",
     Icon: Cloud,
   },
   {
     title: "Applied AI",
-    description: "Integrating language models into applications and testing ideas through prototyping.",
+    description: "Learning to integrate language models into applications and testing ideas through small prototypes.",
     Icon: Sparkles,
   },
 ];
@@ -24,7 +24,7 @@ export default function About() {
       <div className="wrap about-layout">
         <div className="section-heading" data-reveal>
           <h2 id="about-title">About me</h2>
-          <p>I’m Quyến, an IT student in Ho Chi Minh City, Vietnam. This portfolio brings together my projects, experience and the areas I’m learning about.</p>
+          <p>I'm Quyen, an IT student in Ho Chi Minh City, Vietnam. I’m building a foundation in software development, cloud infrastructure and applied AI through projects and hands-on labs.</p>
         </div>
         <div className="interest-list">
           {interests.map(({ title, description, Icon }) => (

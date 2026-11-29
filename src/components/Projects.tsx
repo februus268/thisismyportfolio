@@ -1,4 +1,4 @@
-import { ArrowUpRight, Play, Scan } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Play, Puzzle, Scan } from "lucide-react";
 import award from "../assets/vietgoo-award.webp";
 import popup from "../assets/utelity-popup.png";
 
@@ -16,7 +16,7 @@ const projects = [
       alt: "Utelity browser popup showing campus events and their registration status.",
       width: 382,
       height: 599,
-      appearance: "product",
+      appearance: "utelity",
     },
     url: "https://github.com/februus268/Utelity-Releases/releases/latest",
     linkLabel: "See releases",
@@ -42,6 +42,34 @@ const projects = [
   },
 ];
 
+function ProjectArtwork({ image }: { image: (typeof projects)[number]["image"] }) {
+  const screenshot = <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />;
+
+  if (image.appearance === "utelity") {
+    return (
+      <div className="project-media project-media--utelity" data-visual>
+        <div className="utelity-browser">
+          <div className="utelity-chrome" aria-hidden="true">
+            <span className="utelity-window-controls"><i /><i /><i /></span>
+            <span>Utelity</span>
+            <Puzzle size={13} />
+          </div>
+          <div className="utelity-browser-body">
+            <div className="utelity-preview-copy" aria-hidden="true">
+              <CalendarDays size={23} />
+              <strong>Campus events</strong>
+              <span>Browser extension</span>
+            </div>
+            <div className="utelity-screen">{screenshot}</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return <div className="project-media project-media--certificate" data-visual>{screenshot}</div>;
+}
+
 export default function Projects() {
   return (
     <section id="projects" className="section projects-section" aria-labelledby="projects-title">
@@ -53,9 +81,7 @@ export default function Projects() {
         <div className="project-list">
           {projects.map(({ id, name, date, dateLabel, description, detail, technologies, image, url, linkLabel, demo }) => (
             <article className="project-card" id={id} key={id} data-reveal>
-              <div className={`project-media project-media--${image.appearance}`} data-visual>
-                <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
-              </div>
+              <ProjectArtwork image={image} />
               <div className="project-copy">
                 <p className="eyebrow"><time dateTime={date}>{dateLabel}</time></p>
                 <h3>{name}</h3>

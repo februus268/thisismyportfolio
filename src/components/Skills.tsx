@@ -4,7 +4,7 @@ import git from "../assets/brands/git.svg";
 import python from "../assets/brands/python.svg";
 
 const groups = [
-  { label: "Programming languages", icon: python, items: ["C/C++", "Java", "Python", "JavaScript", "SQL", "HTML/CSS"] },
+  { label: "Languages & web basics", icon: python, items: ["C/C++", "Java", "Python", "JavaScript", "SQL", "HTML/CSS"] },
   { label: "Web frameworks", icon: fastapi, items: ["FastAPI", "Django"] },
   { label: "Cloud & CI/CD", icon: cloudflare, items: ["AWS EC2, S3 & IAM", "Cloudflare Workers & KV", "GitHub Actions"] },
   { label: "Developer tools", icon: git, items: ["Git", "GitHub", "Visual Studio Code", "Postman"] },
@@ -16,6 +16,7 @@ export default function Skills() {
       <div className="wrap">
         <div className="section-heading" data-reveal>
           <h2 id="skills-title">Technical skills</h2>
+          <p>My knowledge of the technologies below is foundational. I apply what I learn through personal projects and hands-on labs.</p>
         </div>
         <div className="skills-grid">
           {groups.map(({ label, icon, items }) => (
