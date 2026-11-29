@@ -1,23 +1,44 @@
-# februus · Ngô Võ Công Quyến
+# Ngô Võ Công Quyến · Portfolio
 
-A personal portfolio with selected projects, experience, education and interests in software development, cloud infrastructure and applied AI.
+I'm Quyen, also known as **Februus.268**. This portfolio brings together my projects, education and experience as I build a foundation in software development, infrastructure and applied AI.
 
-## Local development
+[Visit the live portfolio](https://portfolio.congquyennv123.workers.dev/)
 
-```sh
+![Portfolio homepage with Quyen’s introduction and an animated robot holding a star](public/share.jpg)
+
+## Selected projects
+
+- **Utelity** helps HCMUTE students find campus events and track registration deadlines. I built its original backend with Python and FastAPI. The current extension reads the Youth HCMUTE API directly and caches results locally. [Utelity releases](https://github.com/februus268/Utelity-Releases/releases/latest)
+- **VietGoo** is an AI travel companion for exploring Vietnamese landmarks and local culture. I used the Gemini API to generate historical stories and audio tours. The project placed in the national Top 500 of AI Riser Vietnam 2026. [Try VietGoo](https://vietgoo.ai.studio/)
+
+## About the site
+
+The portfolio is built with React, TypeScript and Vite. The theme follows your device by default, and the navigation remembers your choice of light or dark. The homepage’s Canvas 2D short plays automatically, can be paused and displays a still frame when your device requests reduced motion.
+
+## Run locally
+
+Use Node.js 22.12 or later with npm.
+
+```bash
+git clone https://github.com/februus268/thisismyportfolio.git
+cd thisismyportfolio
 npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Vite. The theme follows your operating system by default. The navigation lets you select Light or Dark and remembers that choice in your browser. Select System to restore automatic switching.
+Open the localhost URL printed by Vite. To build and preview the production site, run the following commands.
 
-The Utelity card links to a standalone pipeline demo at `/utelity_animation.html`.
-
-## Production build
-
-```sh
+```bash
 npm run build
 npm run preview
 ```
 
-Vite writes the production site to `dist/`.
+The build runs TypeScript checks and writes the static site to `dist/`.
+
+## Update and deploy
+
+- Edit projects, experience and technical skills in [`src/components/`](src/components/).
+- Edit the homepage animation in [`moonRoverScene.ts`](src/components/moonRoverScene.ts).
+- Edit the standalone Utelity pipeline demo in [`public/utelity_animation.html`](public/utelity_animation.html).
+
+Cloudflare Workers Builds deploys the site from GitHub’s `main` branch. The build command and static asset directory are defined in [`wrangler.jsonc`](wrangler.jsonc).
