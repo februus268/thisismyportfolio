@@ -1,49 +1,24 @@
-import { ArrowDown, ArrowUpRight, Blocks, Cloud, PanelsTopLeft } from "lucide-react";
-import popup from "../assets/utelity-popup.png";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section id="home" className="hero hero--centred" data-enter aria-labelledby="hero-title">
+    <section id="home" className="hero" data-enter aria-labelledby="hero-title">
       <div className="wrap hero-inner">
-        <div className="hero-copy hero-text" id="about">
-          <p className="eyebrow hero-name" data-enter-item><span aria-hidden="true" />Ngô Võ Công Quyến</p>
-          <h1 id="hero-title" data-enter-whole>Software engineering<br className="hero-break" /> portfolio<span className="accent">.</span></h1>
-          <p className="hero-lead" data-enter-item>
-            I’m a first-year IT student at HCMUTE in Ho Chi Minh City. I build campus tools and AI applications.
+        <div className="hero-copy hero-text">
+          <p className="eyebrow hero-name"><span aria-hidden="true" />Ngô Võ Công Quyến</p>
+          <h1 id="hero-title" data-enter-whole>februus<span className="accent" aria-hidden="true">.</span></h1>
+          <p className="hero-lead">
+            I build software and explore how cloud infrastructure and AI can make it more useful.
           </p>
-          <div className="hero-actions" data-enter-item>
-            <a className="btn btn--primary" href="#projects">See projects <ArrowDown size={16} aria-hidden="true" /></a>
-            <a className="btn btn--secondary" href="#contact">Contact me <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <div className="hero-actions">
+            <a className="btn btn--primary" href="#about">About me <ArrowDown size={16} aria-hidden="true" /></a>
+            <a className="btn btn--secondary" href="#projects">See projects <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
 
-        <div className="hero-visual" data-visual>
-          <div className="app-frame">
-            <div className="app-bar">
-              <span className="window-controls" aria-hidden="true"><i /><i /><i /></span>
-              <span>Utelity</span>
-              <PanelsTopLeft size={15} aria-hidden="true" />
-            </div>
-            <div className="app-body">
-              <div className="app-summary">
-                <p className="app-label">HCMUTE · Browser extension</p>
-                <p className="app-title">Campus events in your browser</p>
-                <div className="app-route" aria-hidden="true">
-                  <span><Blocks size={15} /> Events</span>
-                  <span><Cloud size={15} /> Cloudflare</span>
-                  <span><PanelsTopLeft size={15} /> Utelity</span>
-                </div>
-              </div>
-              <img
-                className="app-screenshot"
-                src={popup}
-                alt="Utelity shows HCMUTE campus events, registration status and official links in a browser popup."
-                width="382"
-                height="599"
-                fetchPriority="high"
-              />
-            </div>
-          </div>
+        <div className="identity-graphic" data-enter-media data-visual aria-hidden="true">
+          <div className="identity-orbit" />
+          <div className="identity-monogram">f<span>.</span></div>
         </div>
       </div>
     </section>

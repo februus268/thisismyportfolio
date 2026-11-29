@@ -7,8 +7,9 @@ export default function Contact() {
     <footer id="contact" className="closing contact-section" data-moment="word-highlight" data-moment-opts='{"from":0.98,"to":0.70}' aria-labelledby="contact-title">
       <div className="wrap contact-inner">
         <h2 id="contact-title" className="eyebrow">Contact</h2>
-        <p className="mo-wh__text">I’m looking for a <strong>software engineering internship</strong> where I can contribute to product development and learn how teams scale their systems.</p>
-        <div className="contact-links">
+        <p className="mo-wh__text">Let’s talk about <strong>software</strong> and the projects we could build.</p>
+        <p className="contact-note" data-reveal>I’m open to software engineering internships and conversations about new projects.</p>
+        <div className="contact-links" data-reveal>
           <a className="btn btn--primary" href="mailto:congquyennv123@gmail.com">
             <Mail size={17} aria-hidden="true" /> Email me
           </a>

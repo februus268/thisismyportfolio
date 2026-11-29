@@ -24,6 +24,17 @@
       } catch {
         // A cross-origin embed uses its own color scheme preference.
       }
+    } else {
+      const syncTheme = () => {
+        try {
+          const theme = localStorage.getItem('portfolio-theme');
+          document.documentElement.style.colorScheme = theme === 'light' || theme === 'dark' ? theme : '';
+        } catch {}
+      };
+      syncTheme();
+      window.addEventListener('storage', (event) => {
+        if (event.key === 'portfolio-theme' || event.key === null) syncTheme();
+      });
     }
   </script>
   <style>

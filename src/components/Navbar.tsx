@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
 
 const sections = [
+  ["#about", "About"],
   ["#projects", "Projects"],
   ["#experience", "Experience"],
   ["#skills", "Skills"],
@@ -89,9 +90,9 @@ export default function Navbar() {
   return (
     <header className="site-header nav-centre">
       <div className="wrap nav-inner">
-        <a href="#home" className="brand" aria-label="Ngô Võ Công Quyến, home">
-          <span className="brand-mark" aria-hidden="true">Q<span>.</span></span>
-          <span className="brand-name" aria-hidden="true">Quyến Ngô</span>
+        <a href="#home" className="brand" aria-label="februus, home">
+          <span className="brand-mark" aria-hidden="true">f<span>.</span></span>
+          <span className="brand-name" aria-hidden="true">februus</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {sections.map(([href, label]) => (

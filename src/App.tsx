@@ -1,12 +1,16 @@
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import About from "./components/About";
 import Projects from "./components/Projects";
 import Education from "./components/Education";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
+import { useScrollReveal } from "./hooks/useScrollReveal";
 
 export default function App() {
+  useScrollReveal();
+
   useEffect(() => {
     const assets = new URL(`${import.meta.env.BASE_URL}taste/`, document.baseURI);
     void Promise.allSettled([
@@ -21,6 +25,7 @@ export default function App() {
       <Navbar />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <About />
         <Projects />
         <Education />
         <Skills />

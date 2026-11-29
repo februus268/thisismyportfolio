@@ -4,7 +4,7 @@ export default function Education() {
   return (
     <section id="experience" className="section experience-section" aria-labelledby="experience-title">
       <div className="wrap experience-layout">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <h2 id="experience-title">Experience &amp; education</h2>
           <p>University, cloud labs and competitive programming.</p>
           <div className="cloud-labs" data-visual>
@@ -14,7 +14,7 @@ export default function Education() {
           </div>
         </div>
         <div className="timeline">
-          <article className="timeline-entry">
+          <article className="timeline-entry" data-reveal>
             <p className="eyebrow"><time dateTime="2026-10">Oct 2026</time> – Present</p>
             <div>
               <h3>Cloud Builder Member</h3>
@@ -22,7 +22,7 @@ export default function Education() {
               <p>Completed cloud architecture labs, studied for the AWS Certified Cloud Practitioner exam, and explored cloud deployment with other student builders.</p>
             </div>
           </article>
-          <article className="timeline-entry" id="education">
+          <article className="timeline-entry" id="education" data-reveal>
             <p className="eyebrow">Expected <time dateTime="2030">2030</time></p>
             <div>
               <h3>Engineer’s degree in Information Technology</h3>
@@ -30,7 +30,7 @@ export default function Education() {
               <p>English-taught program in Ho Chi Minh City, Vietnam.</p>
             </div>
           </article>
-          <article className="timeline-entry">
+          <article className="timeline-entry" data-reveal>
             <p className="eyebrow"><time dateTime="2024">2024</time>–<time dateTime="2026">2026</time></p>
             <div>
               <h3>Informatics Contestant</h3>

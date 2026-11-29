@@ -14,12 +14,12 @@ export default function Skills() {
   return (
     <section id="skills" className="section skills-section" aria-labelledby="skills-title">
       <div className="wrap">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <h2 id="skills-title">Technical skills</h2>
         </div>
         <div className="skills-grid">
           {groups.map(({ label, icon, items }) => (
-            <article className="skill-group" key={label}>
+            <article className="skill-group" key={label} data-reveal>
               <img src={icon} width="29" height="29" alt="" loading="lazy" data-visual />
               <h3>{label}</h3>
               <ul className="tag-list">{items.map((item) => <li key={item}>{item}</li>)}</ul>
