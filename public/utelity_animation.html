@@ -117,20 +117,20 @@
     </div>
     <div class="feed">
       <ol class="route" id="pipeline">
-        <li class="stage" data-result="Campus events and eligible Facebook posts collected.">
-          <span class="indicator" aria-hidden="true">1</span><strong>Collect events</strong><p>University &amp; Facebook</p>
+        <li class="stage" data-result="Utelity reads structured event pages from the Youth HCMUTE API.">
+          <span class="indicator" aria-hidden="true">1</span><strong>Read the API</strong><p>Youth HCMUTE</p>
         </li>
-        <li class="stage" data-result="Python combines events on a GitHub Actions schedule.">
-          <span class="indicator" aria-hidden="true">2</span><strong>Build the feed</strong><p>Python · GitHub Actions</p>
+        <li class="stage" data-result="The extension keeps approved, active events with upcoming start times.">
+          <span class="indicator" aria-hidden="true">2</span><strong>Filter events</strong><p>Upcoming and approved</p>
         </li>
-        <li class="stage" data-result="Cloudflare Workers serves the feed stored in KV.">
-          <span class="indicator" aria-hidden="true">3</span><strong>Serve the feed</strong><p>Workers · KV</p>
+        <li class="stage" data-result="Utelity saves the last successful event list in the browser.">
+          <span class="indicator" aria-hidden="true">3</span><strong>Save results</strong><p>Browser storage</p>
         </li>
         <li class="stage" data-result="Utelity shows events and updates the unread badge.">
           <span class="indicator" aria-hidden="true">4</span><strong>Show events</strong><p>Browser extension</p>
         </li>
       </ol>
-      <p class="status" role="status">Cached results or a fallback API keep the feed available if the main request fails.</p>
+      <p class="status" role="status">If the API is unavailable, Utelity can show the last saved list.</p>
     </div>
   </main>
   <script>
@@ -165,7 +165,7 @@
         status.textContent = stage.dataset.result;
       }
 
-      status.textContent = 'Events are ready. A local cache and fallback API handle feed outages.';
+      status.textContent = 'Events are ready. A saved copy is available if the API goes offline.';
       label.textContent = 'Replay pipeline';
       run.removeAttribute('aria-disabled');
       busy = false;

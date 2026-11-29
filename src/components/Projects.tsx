@@ -1,6 +1,6 @@
-import { ArrowUpRight, CalendarDays, Play, Puzzle, Scan } from "lucide-react";
+import { ArrowUpRight, Play, Scan } from "lucide-react";
 import award from "../assets/vietgoo-award.webp";
-import popup from "../assets/utelity-popup.png";
+import utelityPreview from "../assets/utelity-store-preview.webp";
 
 const projects = [
   {
@@ -9,13 +9,13 @@ const projects = [
     date: "2026-11",
     dateLabel: "Nov 2026",
     description: "A bilingual browser extension for HCMUTE students to find campus events, check registration deadlines and open official sign-up links.",
-    detail: "Cached results and a fallback API keep the feed available. A toolbar badge counts unread events.",
-    technologies: ["JavaScript", "Python", "Cloudflare", "GitHub Actions"],
+    detail: "Utelity reads the Youth HCMUTE API directly, saves a local copy for outages, and shows unread events on its toolbar badge.",
+    technologies: ["JavaScript", "Manifest V3", "JSON API"],
     image: {
-      src: popup,
-      alt: "Utelity browser popup showing campus events and their registration status.",
-      width: 382,
-      height: 599,
+      src: utelityPreview,
+      alt: "Utelity preview showing HCM-UTE events and registration deadlines in the browser popup.",
+      width: 1280,
+      height: 800,
       appearance: "utelity",
     },
     url: "https://github.com/februus268/Utelity-Releases/releases/latest",
@@ -47,23 +47,9 @@ function ProjectArtwork({ image }: { image: (typeof projects)[number]["image"] }
 
   if (image.appearance === "utelity") {
     return (
-      <div className="project-media project-media--utelity" data-visual>
-        <div className="utelity-browser">
-          <div className="utelity-chrome" aria-hidden="true">
-            <span className="utelity-window-controls"><i /><i /><i /></span>
-            <span>Utelity</span>
-            <Puzzle size={13} />
-          </div>
-          <div className="utelity-browser-body">
-            <div className="utelity-preview-copy" aria-hidden="true">
-              <CalendarDays size={23} />
-              <strong>Campus events</strong>
-              <span>Browser extension</span>
-            </div>
-            <div className="utelity-screen">{screenshot}</div>
-          </div>
-        </div>
-      </div>
+      <a className="project-media project-media--utelity" href={image.src} target="_blank" rel="noreferrer" aria-label="Open the full Utelity preview" data-visual>
+        {screenshot}
+      </a>
     );
   }
 
