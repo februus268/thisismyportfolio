@@ -4,7 +4,7 @@ import git from "../assets/brands/git.svg";
 import python from "../assets/brands/python.svg";
 
 const groups = [
-  { label: "Languages & web basics", icon: python, items: ["C/C++", "Java", "Python", "JavaScript", "SQL", "HTML/CSS"] },
+  { label: "Languages & web basics", icon: python, items: ["C/C++", "Java", "Python", "SQL", "HTML/CSS"] },
   { label: "Web frameworks", icon: fastapi, items: ["FastAPI", "Django"] },
   { label: "Cloud & CI/CD", icon: cloudflare, items: ["AWS EC2, S3 & IAM", "Cloudflare Workers & KV", "GitHub Actions"] },
   { label: "Developer tools", icon: git, items: ["Git", "GitHub", "Visual Studio Code", "Postman"] },
