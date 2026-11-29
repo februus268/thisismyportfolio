@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import OrbitRelay from "./OrbitRelay";
 
 export default function Hero() {
   return (
@@ -17,10 +18,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="identity-graphic" data-enter-media data-visual aria-hidden="true">
-          <div className="identity-orbit" />
-          <div className="identity-monogram">f<span>.</span></div>
-        </div>
+        <OrbitRelay />
       </div>
     </section>
   );

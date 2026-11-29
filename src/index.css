@@ -227,65 +227,171 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 .btn--primary { background: var(--action); color: var(--action-ink); }
 .btn--secondary { border-color: var(--line-strong); color: var(--ink); }
 
-.identity-graphic {
+.orbit-relay {
+  --relay-size: clamp(155px, 23vw, 278px);
+  --relay-orange: #ffa276;
+  --relay-blue: #a9dcff;
   position: relative;
   isolation: isolate;
+  min-width: 0;
+  padding: clamp(15px, 2.35vw, 32px);
+  overflow: hidden;
+  border: 1px solid #445464;
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 54% 40%, #28394b 0%, #1b2734 50%, #121b25 100%);
+  color: #edf3fa;
+}
+.orbit-relay::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(#a9dcff10 1px, transparent 1px),
+    linear-gradient(90deg, #a9dcff10 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 80%);
+  pointer-events: none;
+}
+.relay-heading, .relay-console {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.relay-heading h2 {
+  font-size: clamp(1.35rem, 2.35vw, 1.95rem);
+  font-weight: 610;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+.relay-heading p { margin-top: 5px; color: #c4d0df; font-size: .95rem; }
+.relay-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid #627489;
+  border-radius: 8px;
+  background: #233446;
+  color: #f0f5fc;
+  font-size: .87rem;
+  font-weight: 620;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 130ms ease;
+}
+.relay-button[hidden] { display: none; }
+.relay-restart { flex-shrink: 0; }
+.relay-button:focus-visible { outline-color: var(--relay-blue); }
+.relay-button:active { transform: translateY(1px); }
+
+.relay-stage {
+  display: grid;
+  justify-items: center;
+  gap: 17px;
+  padding-block: clamp(20px, 3.1vw, 43px) clamp(15px, 2.15vw, 25px);
+}
+.relay-track {
+  position: relative;
+  width: min(var(--relay-size), 83%);
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
-  width: 100%;
-  aspect-ratio: 1.13;
-  overflow: hidden;
-  border: 1px solid #484340;
-  border-radius: var(--radius);
-  background:
-    radial-gradient(ellipse at 100% 100%, #783625 0%, transparent 67%),
-    linear-gradient(135deg, #1e1e1f, #232021);
-  color: #ff7959;
+  border: 1px solid #89a9c269;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -.3deg, #b4d4ed1e 0deg .6deg, transparent .6deg 45deg);
 }
-.identity-graphic::before {
+.relay-track::before {
   content: "";
   position: absolute;
-  inset: 7%;
-  z-index: -1;
-  border: 1px solid #f7c5ae30;
-  background-image:
-    linear-gradient(to bottom, #f7c5ae16 1px, transparent 1px),
-    linear-gradient(to right, #f7c5ae16 1px, transparent 1px);
-  background-size: 12.5% 12.5%;
+  inset: 9%;
+  border: 1px dashed #97bed148;
+  border-radius: 50%;
 }
-.identity-orbit {
+.relay-beacon, .relay-satellite { position: absolute; inset: 0; }
+.relay-beacon::before, .relay-satellite::before {
+  content: "";
   position: absolute;
-  inset: 50% auto auto 50%;
-  width: 69%;
-  aspect-ratio: 1;
+  top: 0;
+  left: 50%;
   translate: -50% -50%;
-  z-index: -1;
-  border: 1px solid #ff9c8459;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #a6bed5;
   border-radius: 50%;
+  background: #304659;
 }
-.identity-orbit::before, .identity-orbit::after {
+.relay-beacon[data-state="target"]::before {
+  width: 14px;
+  height: 14px;
+  border-color: #ffcfb8;
+  background: var(--relay-orange);
+  box-shadow: 0 0 0 5px #ffa27629, 0 0 23px #ffa276bc;
+}
+.relay-beacon[data-state="linked"]::before {
+  background: #98e9d9;
+  border-color: #c8f9ef;
+  box-shadow: 0 0 14px #98e9d963;
+}
+.relay-satellite {
+  inset: 21%;
+  border: 1px solid #a4cff55c;
+  border-radius: 50%;
+  transition: rotate 330ms cubic-bezier(.2,.8,.2,1);
+}
+.relay-satellite::before {
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border-color: #dff2ff;
+  border-radius: 4px;
+  background: var(--relay-blue);
+  rotate: 45deg;
+  box-shadow: 0 0 17px #97d0ff9f;
+}
+.relay-satellite::after {
   content: "";
   position: absolute;
+  top: 0;
+  left: 50%;
+  height: 50%;
+  border-left: 1px solid #a9dcff9c;
+}
+.relay-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(33px, 4vw, 50px);
+  aspect-ratio: 1;
+  border: 1px solid #94b6cf8a;
   border-radius: 50%;
+  background: #233649;
+  color: #dbedff;
 }
-.identity-orbit::before { inset: 12%; border: 1px dashed #ffb8a346; }
-.identity-orbit::after {
-  top: 14%;
-  right: 14%;
-  width: 8px;
-  height: 8px;
-  background: #ffc3ac;
-  box-shadow: 0 0 16px #ff7959a0;
+.relay-core[data-linked="true"] { animation: relay-link 560ms ease-out; }
+@keyframes relay-link {
+  from { box-shadow: 0 0 0 0 #98e9d995; }
+  to { box-shadow: 0 0 0 20px #98e9d900; }
 }
-.identity-monogram {
-  padding: 0 .12em .06em 0;
-  font-size: clamp(8rem, 22vw, 21rem);
-  font-weight: 600;
-  line-height: .8;
-  letter-spacing: -.11em;
-  user-select: none;
+.relay-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  color: #c4d0df;
+  font: 400 .7rem/1.45 var(--font-mono);
 }
-.identity-monogram span { color: #f5dbd1; }
+.relay-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.relay-key { width: 7px; height: 7px; border-radius: 2px; background: var(--relay-blue); rotate: 45deg; }
+.relay-key--target { border-radius: 50%; background: var(--relay-orange); }
+
+.relay-console { padding-top: clamp(11px, 1.3vw, 17px); border-top: 1px solid #6984a25e; }
+.relay-score { display: grid; gap: 2px; }
+.relay-score span { color: #c4d0df; font-size: .82rem; }
+.relay-score strong { color: #f1f6fc; font: 500 1.03rem/1.1 var(--font-mono); }
+.relay-controls { display: flex; gap: 7px; }
 
 .section {
   display: grid;
@@ -486,13 +592,11 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   .project-card, .skill-group, .interest-icon {
     transition: border-color 180ms ease, background-color 180ms ease, box-shadow 220ms ease, transform 220ms ease;
   }
-  .identity-orbit, .identity-monogram,
   .btn svg, .project-link svg, .theme-picker svg, .brand-mark {
     transition: transform 260ms cubic-bezier(.2, .8, .25, 1);
   }
   .brand:hover .brand-mark { transform: translateY(-2px); }
-  .identity-graphic:hover .identity-orbit { transform: rotate(16deg); }
-  .identity-graphic:hover .identity-monogram { transform: translateY(-5px); }
+  .relay-button:hover { transform: translateY(-1px); background: #344b61; border-color: #a9dcff; }
   .btn:hover svg, .project-link:hover svg { transform: translate(2px, -2px); }
   .hero-actions .btn--primary:hover svg { transform: translateY(3px); }
   .theme-picker label:hover svg { transform: translateY(-2px); }
@@ -510,8 +614,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 
 @media (min-width: 761px) and (max-height: 740px) {
   .hero { padding-block: calc(var(--header-height) + 25px) 30px; }
-  .identity-graphic { max-width: min(100%, 63svh); justify-self: end; }
-  .identity-monogram { font-size: min(22vw, 44svh); }
+  .orbit-relay { --relay-size: min(23vw, 37svh); }
 }
 @media (max-width: 1040px) {
   .experience-layout { grid-template-columns: 1fr; gap: 0; }
@@ -526,9 +629,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   .hero-inner, .about-layout { grid-template-columns: 1fr; }
   .hero-inner { gap: 34px; }
   .hero h1 { font-size: clamp(2.65rem, 11vw, 5rem); }
-  .identity-graphic { aspect-ratio: 1.7; }
-  .identity-orbit { width: 52%; }
-  .identity-monogram { font-size: clamp(6rem, 26vw, 12rem); }
+  .orbit-relay { --relay-size: clamp(145px, 44vw, 216px); }
   .about-layout .section-heading { margin-bottom: 0; }
 }
 @media (max-width: 600px) {
@@ -557,7 +658,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
-  .identity-orbit, .identity-monogram, .project-card, .project-media img, .skill-group,
+  .relay-button, .project-card, .project-media img, .skill-group,
   .skill-group img, .interest-icon, .brand-mark, .btn svg, .project-link svg, .theme-picker svg {
     transform: none !important;
   }
