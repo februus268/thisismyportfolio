@@ -10,7 +10,7 @@ export default function Contact() {
         <p className="mo-wh__text">Let’s talk about <strong>software</strong> and the projects we could build.</p>
         <p className="contact-note" data-reveal>I’m open to software engineering internships and conversations about new projects.</p>
         <div className="contact-links" data-reveal>
-          <a className="btn btn--primary" href="mailto:congquyennv123@gmail.com">
+          <a className="btn btn--primary" href="mailto:nvcongquyen.work@gmail.com">
             <Mail size={17} aria-hidden="true" /> Email me
           </a>
           <a className="btn btn--secondary" href="https://github.com/februus268" target="_blank" rel="noreferrer">
