@@ -9,7 +9,7 @@ I'm Quyen, also known as **Februus.268**. This portfolio brings together my proj
 ## Selected projects
 
 - **CapCut Template Agent** uses Python, LangGraph and Librosa to turn music into beat-synced, editable CapCut drafts. Creators can review and export their edits in a Streamlit studio. [CapCut Template Agent](https://github.com/februus268/capcut-template-agent)
-- **Utelity** helps HCMUTE students find campus events and track registration deadlines. The Chrome and Edge extension uses JavaScript, HTML, CSS and Manifest V3. Its background service worker reads the Youth HCMUTE API directly and caches the event list in browser storage. [Utelity releases](https://github.com/februus268/Utelity-Releases/releases/latest)
+- **Utelity** helps HCMUTE students find campus events and track registration deadlines. The Chrome and Edge extension uses JavaScript, HTML/CSS and Manifest V3. Its background service worker reads the Youth HCMUTE API directly and caches the event list in browser storage. [Utelity releases](https://github.com/februus268/Utelity-Releases/releases/latest)
 - **VietGoo** is an AI travel companion for exploring Vietnamese landmarks and local culture. I used the Gemini API to generate historical stories and audio tours. The project placed in the national Top 500 of AI Riser Vietnam 2026. [Try VietGoo](https://vietgoo.ai.studio/)
 - **EduRoom** uses Django and SQLite to manage classroom bookings, teaching schedules and room usage reports for Vietnamese high schools. [EduRoom](https://github.com/februus268/EduRoom)
 
