@@ -40,117 +40,224 @@
   <style>
     :root {
       color-scheme: light dark;
-      --surface: light-dark(#fffefa, #222427);
-      --tile: light-dark(#f7f6f2, #1a1b1d);
-      --ink: light-dark(#18191b, #eff0f1);
-      --muted: light-dark(#605b53, #b2b3b6);
-      --line: light-dark(#dfdbd1, #47494d);
-      --accent: light-dark(#a93217, #ff896f);
-      --focus: light-dark(#f9e8df, #3c2927);
-      background: var(--surface);
+      --backdrop: light-dark(#edf2ff, #101528);
+      --glow-blue: light-dark(#c1dbff, #182e53);
+      --glow-violet: light-dark(#d6c5fb, #342449);
+      --surface: light-dark(#fbfcff, #171c2c);
+      --tile: light-dark(#f0f3fa, #22293b);
+      --ink: light-dark(#121c3b, #eff2ff);
+      --muted: light-dark(#485776, #aab6d3);
+      --line: light-dark(#d9e0f0, #343c56);
+      --accent: light-dark(#354bd4, #adbcff);
+      --focus: light-dark(#e8edff, #28345c);
+      --success: light-dark(#17624b, #8be4be);
+      --success-bg: light-dark(#e2f5ec, #203d36);
+      --warning: light-dark(#85450d, #ffd098);
+      --warning-bg: light-dark(#fff0de, #473328);
+      background: var(--backdrop);
       color: var(--ink);
-      font: 14px/1.45 system-ui, sans-serif;
+      font: 15px/1.45 system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    .app { min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 15px; }
-    h1, p { margin: 0; }
-    .demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; }
-    .demo-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-    h1 { min-width: 0; font-size: 16px; letter-spacing: -.025em; font-weight: 680; }
-    button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; background: var(--tile); font: 650 12px system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
-    button:not([aria-disabled="true"]):hover { background: var(--focus); }
-    button:not([aria-disabled="true"]):active { transform: translateY(1px); }
-    button[aria-disabled="true"] { cursor: default; color: var(--muted); }
-    button[hidden] { display: none; }
-    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .feed { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-    .route {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      list-style: none;
-      gap: 8px;
-      padding: 0;
+    body {
       margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 3vh, 36px) clamp(12px, 5vw, 64px);
+      background:
+        radial-gradient(ellipse at 6% 10%, var(--glow-blue), transparent 62%),
+        radial-gradient(ellipse at 95% 95%, var(--glow-violet), transparent 66%),
+        var(--backdrop);
     }
-    .stage {
-      position: relative;
-      padding: 9px;
-      min-height: 111px;
+    h1, h2, p { margin: 0; }
+    .app {
+      width: min(100%, 66rem);
       border: 1px solid var(--line);
-      border-radius: 6px;
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: 0 26px 70px light-dark(#253e7733, #0007);
+      overflow: hidden;
+    }
+    .window-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 12px;
+      padding: 5px clamp(12px, 3vw, 24px);
+      border-bottom: 1px solid var(--line);
       background: var(--tile);
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 650;
+    }
+    .window-title, .window-controls { display: flex; align-items: center; gap: 7px; }
+    .window-title { gap: 14px; }
+    .window-controls span { width: 10px; height: 10px; border-radius: 50%; }
+    .window-controls span:nth-child(1) { background: #f46b66; }
+    .window-controls span:nth-child(2) { background: #ffbe45; }
+    .window-controls span:nth-child(3) { background: #32c66c; }
+    .window-bar a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent);
+      text-underline-offset: .22em;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(20px, 4vw, 52px);
+      padding: clamp(16px, 4vw, 42px);
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4.2vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -.05em;
+    }
+    .intro p { margin-top: 10px; color: var(--muted); }
+    .demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 22px; }
+    button {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 650 .875rem/1.35 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .primary { color: #fff; background: #394cce; border-color: #394cce; }
+    button:not([aria-disabled="true"]):hover { background: var(--focus); }
+    .primary:not([aria-disabled="true"]):hover { background: #2c3eaf; }
+    button[aria-disabled="true"] { cursor: wait; opacity: .68; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .route { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .stage {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
       transition: background-color 200ms, border-color 200ms;
     }
-    .stage:not(:last-child)::after { content: ""; position: absolute; width: 9px; height: 1px; right: -9px; top: 50%; background: var(--line); }
-    .stage .indicator { display: grid; place-items: center; width: 19px; height: 19px; margin-bottom: 7px; border: 1px solid var(--line); border-radius: 50%; font: 11px/1 ui-monospace, monospace; color: var(--muted); }
-    .stage strong { display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.2; }
-    .stage p { color: var(--muted); font-size: 11px; overflow-wrap: break-word; }
+    .indicator { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--tile); color: var(--muted); font: 650 .82rem/1 ui-monospace, monospace; }
+    .stage strong { display: block; font-size: .875rem; }
+    .stage p, .stage-state { color: var(--muted); font-size: .78rem; }
     .stage[data-state="running"] { border-color: var(--accent); background: var(--focus); }
-    .stage[data-state="running"] .indicator { border-color: var(--accent); color: var(--accent); animation: pulse 700ms ease-in-out infinite alternate; }
-    .stage[data-state="done"] .indicator { border-color: var(--accent); color: var(--accent); }
-    .stage[data-state="failed"] { border-color: var(--accent); }
-    .stage[data-state="failed"] .indicator { color: var(--accent); }
-    .stage[data-state="skipped"] { border-style: dashed; color: var(--muted); }
-    .stage[data-state="done"]::after { background: var(--accent); }
-    .status { min-height: 2.8em; color: var(--muted); font-size: 11px; }
-    @keyframes pulse { to { box-shadow: 0 0 0 3px var(--focus); opacity: .6; } }
-    @media (max-width: 414px) {
-      .app { padding: 12px; }
-      .route { grid-template-columns: 1fr; gap: 5px; }
-      .stage { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; min-height: 0; padding: 6px 8px; }
-      .stage .indicator { grid-row: span 2; align-self: center; margin: 0; }
-      .stage strong { margin: 0; }
-      .stage:not(:last-child)::after { width: 1px; height: 6px; top: auto; bottom: -6px; right: auto; left: 17px; }
+    .stage[data-state="running"] .indicator { color: var(--accent); animation: pulse 500ms ease-in-out infinite alternate; }
+    .stage[data-state="done"] .indicator { color: var(--success); background: var(--success-bg); }
+    .stage[data-state="failed"] .indicator { color: var(--warning); background: var(--warning-bg); }
+    .stage[data-state="skipped"] { border-style: dashed; }
+    .status { margin-top: 12px; min-height: 3em; color: var(--muted); font-size: .86rem; }
+    @keyframes pulse { to { opacity: .5; } }
+    .preview {
+      padding: clamp(14px, 2.4vw, 24px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--focus), var(--tile));
+    }
+    .preview-caption { margin-bottom: 11px; color: var(--muted); font-size: .84rem; font-weight: 650; }
+    .popup { border: 1px solid var(--line); border-radius: 15px; background: var(--surface); padding: clamp(12px, 2vw, 18px); box-shadow: 0 10px 28px light-dark(#2d45821c, #0004); }
+    .popup h2 { display: flex; align-items: center; gap: 9px; font-size: 1.12rem; letter-spacing: -.02em; }
+    .app-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #5670f3, #3539b6); color: #fff; font-size: 1.12rem; font-weight: 750; }
+    .preview-status { display: inline-block; margin-block: 12px; padding: 4px 9px; border-radius: 10px; background: var(--tile); color: var(--muted); font-size: .77rem; font-weight: 650; }
+    .popup[data-state="running"] .preview-status { color: var(--accent); background: var(--focus); }
+    .popup[data-state="done"] .preview-status { color: var(--success); background: var(--success-bg); }
+    .popup[data-state="offline"] .preview-status { color: var(--warning); background: var(--warning-bg); }
+    .event-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .event-list li { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--tile); }
+    .event-list strong { display: block; font-size: .87rem; }
+    .event-list span { color: var(--muted); font-size: .78rem; }
+    @media (max-width: 700px) {
+      .workspace { grid-template-columns: 1fr; }
+      .status { min-height: 0; }
+    }
+    @media (max-width: 380px) {
+      .stage { grid-template-columns: auto minmax(0, 1fr); }
+      .stage-state:not(:empty) { grid-column: 2; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      button:active { transform: none; }
+      .stage, .stage .indicator { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="app">
-    <div class="demo-head">
-      <h1>How Utelity gets its events</h1>
-      <div class="demo-actions">
-        <button type="button" data-scenario="refresh" aria-controls="pipeline" hidden>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg>
-          Run refresh
-        </button>
-        <button type="button" data-scenario="offline" aria-controls="pipeline" hidden>Simulate API outage</button>
+    <header class="window-bar">
+      <div class="window-title">
+        <span class="window-controls" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Utelity</span>
       </div>
-    </div>
-    <div class="feed">
-      <ol class="route" id="pipeline">
-        <li class="stage" data-result="The background service worker fetches event pages directly from the Youth HCMUTE API.">
-          <span class="indicator" aria-hidden="true">1</span><strong>Fetch events</strong><p>Youth HCMUTE API</p>
-        </li>
-        <li class="stage" data-result="The extension keeps approved, active events with upcoming start times.">
-          <span class="indicator" aria-hidden="true">2</span><strong>Filter events</strong><p>Upcoming and approved</p>
-        </li>
-        <li class="stage" data-result="The worker saves the event list and its refresh time in browser storage.">
-          <span class="indicator" aria-hidden="true">3</span><strong>Save results</strong><p>Browser storage</p>
-        </li>
-        <li class="stage" data-result="The popup shows the events and registration status. The toolbar badge tracks unread events.">
-          <span class="indicator" aria-hidden="true">4</span><strong>Show events</strong><p>Popup and unread badge</p>
-        </li>
-      </ol>
-      <p class="status" role="status">Follow a scheduled or manual refresh, or see how the popup uses its saved list during an outage.</p>
+      <a href="./#utelity">← Portfolio</a>
+    </header>
+    <div class="workspace">
+      <section aria-labelledby="demo-title">
+        <div class="intro">
+          <h1 id="demo-title">How Utelity gets its events</h1>
+          <p>Follow a refresh from the Youth HCMUTE API to the browser popup.</p>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="primary" data-scenario="refresh" aria-controls="pipeline popup" hidden>Run refresh</button>
+          <button type="button" data-scenario="offline" aria-controls="pipeline popup" hidden>Simulate API outage</button>
+        </div>
+        <ol class="route" id="pipeline">
+          <li class="stage" data-result="The background service worker fetches event pages directly from the Youth HCMUTE API.">
+            <span class="indicator" aria-hidden="true">1</span>
+            <div><strong>Fetch events</strong><p>Youth HCMUTE API</p></div>
+            <span class="stage-state"></span>
+          </li>
+          <li class="stage" data-result="The extension keeps approved, active events with upcoming start times.">
+            <span class="indicator" aria-hidden="true">2</span>
+            <div><strong>Filter events</strong><p>Upcoming and approved</p></div>
+            <span class="stage-state"></span>
+          </li>
+          <li class="stage" data-result="The worker saves the event list and its refresh time in browser storage.">
+            <span class="indicator" aria-hidden="true">3</span>
+            <div><strong>Save results</strong><p>Local browser storage</p></div>
+            <span class="stage-state"></span>
+          </li>
+          <li class="stage" data-result="The popup shows the updated events and the toolbar badge tracks unread events.">
+            <span class="indicator" aria-hidden="true">4</span>
+            <div><strong>Show events</strong><p>Popup and unread badge</p></div>
+            <span class="stage-state"></span>
+          </li>
+        </ol>
+        <p class="status" role="status">Run either scenario to see when the popup uses cached events.</p>
+      </section>
+      <aside class="preview" aria-labelledby="preview-caption">
+        <p class="preview-caption" id="preview-caption">Browser popup preview · Sample events</p>
+        <div class="popup" id="popup">
+          <h2><span class="app-icon" aria-hidden="true">U</span> HCM-UTE events</h2>
+          <p class="preview-status">Saved event list</p>
+          <ul class="event-list">
+            <li><strong>AI Workshop for Learning and Research</strong><span>Registration open</span></li>
+            <li><strong>HCM-UTE Student Volunteer Day</strong><span>Registration opens soon</span></li>
+          </ul>
+        </div>
+      </aside>
     </div>
   </main>
   <script>
     const buttons = Array.from(document.querySelectorAll('[data-scenario]'));
     const steps = Array.from(document.querySelectorAll('.stage'));
     const status = document.querySelector('.status');
+    const popup = document.querySelector('#popup');
+    const previewStatus = document.querySelector('.preview-status');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const stageLabels = { running: 'Running', done: 'Done', failed: 'Unavailable', skipped: 'Skipped' };
+    const stageSymbols = { done: '✓', failed: '!', skipped: '–' };
     let busy = false;
 
     function setStage(stage, index, state) {
       stage.dataset.state = state;
-      const symbols = { done: '✓', failed: '!', skipped: '–' };
-      stage.querySelector('.indicator').textContent = symbols[state] ?? String(index + 1);
+      stage.querySelector('.indicator').textContent = stageSymbols[state] ?? String(index + 1);
+      stage.querySelector('.stage-state').textContent = stageLabels[state] ?? '';
       if (state === 'running') stage.setAttribute('aria-current', 'step');
       else stage.removeAttribute('aria-current');
     }
@@ -161,6 +268,8 @@
       const offline = scenario === 'offline';
       buttons.forEach(button => button.setAttribute('aria-disabled', 'true'));
       steps.forEach((stage, index) => setStage(stage, index, 'idle'));
+      popup.dataset.state = 'running';
+      previewStatus.textContent = 'Refreshing…';
       status.textContent = 'The background service worker is refreshing the event list.';
 
       for (const [index, stage] of steps.entries()) {
@@ -176,6 +285,7 @@
         }
         if (offline && isFetch) {
           setStage(stage, index, 'failed');
+          previewStatus.textContent = 'Loading saved events…';
           status.textContent = 'The API is unavailable. Utelity keeps the last successful refresh.';
           continue;
         }
@@ -185,6 +295,8 @@
           : stage.dataset.result;
       }
 
+      popup.dataset.state = offline ? 'offline' : 'done';
+      previewStatus.textContent = offline ? 'Showing saved events' : 'Just updated';
       buttons.forEach(button => button.removeAttribute('aria-disabled'));
       busy = false;
     }

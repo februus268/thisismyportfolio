@@ -120,7 +120,7 @@ export default function Projects() {
                   </a>
                   {demo && (
                     <a className="project-link m-link" href={demo} target="_blank" rel="noreferrer">
-                      Run pipeline demo <Play size={14} aria-hidden="true" />
+                      Open pipeline demo <Play size={14} aria-hidden="true" />
                     </a>
                   )}
                   {image.appearance === "certificate" && (
