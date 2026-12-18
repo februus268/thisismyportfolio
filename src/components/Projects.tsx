@@ -9,8 +9,8 @@ const projects = [
     date: "2026-11",
     dateLabel: "Nov 2026",
     description: "A bilingual browser extension for HCMUTE students to find campus events, check registration deadlines and open official sign-up links.",
-    detail: "I built a Python and FastAPI backend to fetch and normalize Youth HCMUTE events. In version 0.3.0, the extension reads the Youth API directly and keeps a local copy for outages.",
-    technologies: ["Python", "FastAPI", "Manifest V3"],
+    detail: "A background service worker fetches events directly from the Youth HCMUTE API and saves the last successful update in browser storage for when the API is unavailable.",
+    technologies: ["JavaScript", "HTML", "CSS", "Manifest V3"],
     image: {
       src: utelityPreview,
       alt: "Utelity popup in a macOS-style browser window showing HCM-UTE events and a registration button.",

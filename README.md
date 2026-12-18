@@ -8,7 +8,7 @@ I'm Quyen, also known as **Februus.268**. This portfolio brings together my proj
 
 ## Selected projects
 
-- **Utelity** helps HCMUTE students find campus events and track registration deadlines. I built its original backend with Python and FastAPI. The current extension reads the Youth HCMUTE API directly and caches results locally. [Utelity releases](https://github.com/februus268/Utelity-Releases/releases/latest)
+- **Utelity** helps HCMUTE students find campus events and track registration deadlines. The Chrome and Edge extension uses JavaScript, HTML, CSS and Manifest V3. Its background service worker reads the Youth HCMUTE API directly and caches the event list in browser storage. [Utelity releases](https://github.com/februus268/Utelity-Releases/releases/latest)
 - **VietGoo** is an AI travel companion for exploring Vietnamese landmarks and local culture. I used the Gemini API to generate historical stories and audio tours. The project placed in the national Top 500 of AI Riser Vietnam 2026. [Try VietGoo](https://vietgoo.ai.studio/)
 
 ## About the site
