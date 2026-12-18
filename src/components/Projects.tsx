@@ -1,6 +1,6 @@
 import { ArrowUpRight, Play, Scan } from "lucide-react";
 import award from "../assets/vietgoo-award.webp";
-import utelityPreview from "../assets/utelity-store-preview.webp";
+import utelityPreview from "../assets/utelity-macos-preview.jpg";
 
 const projects = [
   {
@@ -13,9 +13,9 @@ const projects = [
     technologies: ["Python", "FastAPI", "Manifest V3"],
     image: {
       src: utelityPreview,
-      alt: "Utelity preview showing HCM-UTE events and registration deadlines in the browser popup.",
+      alt: "Utelity popup in a macOS-style browser window showing HCM-UTE events and a registration button.",
       width: 1280,
-      height: 800,
+      height: 640,
       appearance: "utelity",
     },
     url: "https://github.com/februus268/Utelity-Releases/releases/latest",
