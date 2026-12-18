@@ -1,8 +1,28 @@
 import { ArrowUpRight, Play, Scan } from "lucide-react";
+import capcutPreview from "../assets/capcut-template-agent-preview.png";
+import eduRoomPreview from "../assets/eduroom-macos-preview.jpg";
 import award from "../assets/vietgoo-award.webp";
 import utelityPreview from "../assets/utelity-macos-preview.jpg";
 
 const projects = [
+  {
+    id: "capcut-template-agent",
+    name: "CapCut Template Agent",
+    date: "2026-12",
+    dateLabel: "Dec 2026",
+    description: "A multi-agent tool that turns music into beat-synced, editable CapCut templates.",
+    detail: "LangGraph coordinates beat analysis, edit planning and rendering. In the Streamlit studio, creators approve the music excerpt, preview a vertical cut and export an editable draft.",
+    technologies: ["Python", "LangGraph", "Streamlit", "Librosa", "MoviePy"],
+    image: {
+      src: capcutPreview,
+      alt: "CapCut Template Agent social preview showing progress, a storyboard and a vertical video in a macOS-style window.",
+      width: 1280,
+      height: 640,
+      appearance: "preview",
+    },
+    url: "https://github.com/februus268/capcut-template-agent",
+    linkLabel: "View repository",
+  },
   {
     id: "utelity",
     name: "Utelity",
@@ -16,7 +36,7 @@ const projects = [
       alt: "Utelity popup in a macOS-style browser window showing HCM-UTE events and a registration button.",
       width: 1280,
       height: 640,
-      appearance: "utelity",
+      appearance: "preview",
     },
     url: "https://github.com/februus268/Utelity-Releases/releases/latest",
     linkLabel: "See releases",
@@ -40,14 +60,32 @@ const projects = [
     url: "https://vietgoo.ai.studio/",
     linkLabel: "Try VietGoo",
   },
+  {
+    id: "eduroom",
+    name: "EduRoom",
+    date: "2026-08",
+    dateLabel: "Aug 2026",
+    description: "A classroom scheduling and room-booking web app for Vietnamese high schools.",
+    detail: "Teachers check availability and book rooms by teaching period. Academic staff approve requests, track room use and export reports.",
+    technologies: ["Python", "Django", "SQLite"],
+    image: {
+      src: eduRoomPreview,
+      alt: "EduRoom classroom scheduling dashboard with room statistics and a usage chart in a macOS-style window.",
+      width: 1280,
+      height: 640,
+      appearance: "preview",
+    },
+    url: "https://github.com/februus268/EduRoom",
+    linkLabel: "View repository",
+  },
 ];
 
-function ProjectArtwork({ image }: { image: (typeof projects)[number]["image"] }) {
+function ProjectArtwork({ image, name }: { image: (typeof projects)[number]["image"]; name: string }) {
   const screenshot = <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />;
 
-  if (image.appearance === "utelity") {
+  if (image.appearance === "preview") {
     return (
-      <a className="project-media project-media--utelity" href={image.src} target="_blank" rel="noreferrer" aria-label="Open the full Utelity preview" data-visual>
+      <a className="project-media project-media--preview" href={image.src} target="_blank" rel="noreferrer" aria-label={`Open the full ${name} preview`} data-visual>
         {screenshot}
       </a>
     );
@@ -67,7 +105,7 @@ export default function Projects() {
         <div className="project-list">
           {projects.map(({ id, name, date, dateLabel, description, detail, technologies, image, url, linkLabel, demo }) => (
             <article className="project-card" id={id} key={id} data-reveal>
-              <ProjectArtwork image={image} />
+              <ProjectArtwork image={image} name={name} />
               <div className="project-copy">
                 <p className="eyebrow"><time dateTime={date}>{dateLabel}</time></p>
                 <h3>{name}</h3>

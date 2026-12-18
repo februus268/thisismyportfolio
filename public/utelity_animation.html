@@ -55,7 +55,8 @@
     html, body { height: 100%; margin: 0; }
     .app { min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 15px; }
     h1, p { margin: 0; }
-    .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; }
+    .demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; }
+    .demo-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     h1 { min-width: 0; font-size: 16px; letter-spacing: -.025em; font-weight: 680; }
     button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; background: var(--tile); font: 650 12px system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
     button:not([aria-disabled="true"]):hover { background: var(--focus); }
@@ -89,6 +90,9 @@
     .stage[data-state="running"] { border-color: var(--accent); background: var(--focus); }
     .stage[data-state="running"] .indicator { border-color: var(--accent); color: var(--accent); animation: pulse 700ms ease-in-out infinite alternate; }
     .stage[data-state="done"] .indicator { border-color: var(--accent); color: var(--accent); }
+    .stage[data-state="failed"] { border-color: var(--accent); }
+    .stage[data-state="failed"] .indicator { color: var(--accent); }
+    .stage[data-state="skipped"] { border-style: dashed; color: var(--muted); }
     .stage[data-state="done"]::after { background: var(--accent); }
     .status { min-height: 2.8em; color: var(--muted); font-size: 11px; }
     @keyframes pulse { to { box-shadow: 0 0 0 3px var(--focus); opacity: .6; } }
@@ -110,32 +114,34 @@
   <main class="app">
     <div class="demo-head">
       <h1>How Utelity gets its events</h1>
-      <button type="button" id="run" aria-controls="pipeline" hidden>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg>
-        <span>Run pipeline</span>
-      </button>
+      <div class="demo-actions">
+        <button type="button" data-scenario="refresh" aria-controls="pipeline" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg>
+          Run refresh
+        </button>
+        <button type="button" data-scenario="offline" aria-controls="pipeline" hidden>Simulate API outage</button>
+      </div>
     </div>
     <div class="feed">
       <ol class="route" id="pipeline">
-        <li class="stage" data-result="Utelity reads structured event pages from the Youth HCMUTE API.">
-          <span class="indicator" aria-hidden="true">1</span><strong>Read the API</strong><p>Youth HCMUTE</p>
+        <li class="stage" data-result="The background service worker fetches event pages directly from the Youth HCMUTE API.">
+          <span class="indicator" aria-hidden="true">1</span><strong>Fetch events</strong><p>Youth HCMUTE API</p>
         </li>
         <li class="stage" data-result="The extension keeps approved, active events with upcoming start times.">
           <span class="indicator" aria-hidden="true">2</span><strong>Filter events</strong><p>Upcoming and approved</p>
         </li>
-        <li class="stage" data-result="Utelity saves the last successful event list in the browser.">
+        <li class="stage" data-result="The worker saves the event list and its refresh time in browser storage.">
           <span class="indicator" aria-hidden="true">3</span><strong>Save results</strong><p>Browser storage</p>
         </li>
-        <li class="stage" data-result="Utelity shows events and updates the unread badge.">
-          <span class="indicator" aria-hidden="true">4</span><strong>Show events</strong><p>Browser extension</p>
+        <li class="stage" data-result="The popup shows the events and registration status. The toolbar badge tracks unread events.">
+          <span class="indicator" aria-hidden="true">4</span><strong>Show events</strong><p>Popup and unread badge</p>
         </li>
       </ol>
-      <p class="status" role="status">If the API is unavailable, Utelity can show the last saved list.</p>
+      <p class="status" role="status">Follow a scheduled or manual refresh, or see how the popup uses its saved list during an outage.</p>
     </div>
   </main>
   <script>
-    const run = document.querySelector('#run');
-    const label = run.querySelector('span');
+    const buttons = Array.from(document.querySelectorAll('[data-scenario]'));
     const steps = Array.from(document.querySelectorAll('.stage'));
     const status = document.querySelector('.status');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -143,32 +149,49 @@
 
     function setStage(stage, index, state) {
       stage.dataset.state = state;
-      stage.querySelector('.indicator').textContent = state === 'done' ? '✓' : String(index + 1);
+      const symbols = { done: '✓', failed: '!', skipped: '–' };
+      stage.querySelector('.indicator').textContent = symbols[state] ?? String(index + 1);
       if (state === 'running') stage.setAttribute('aria-current', 'step');
       else stage.removeAttribute('aria-current');
     }
 
-    run.hidden = false;
-    run.addEventListener('click', async () => {
+    async function runPipeline(scenario) {
       if (busy) return;
       busy = true;
-      run.setAttribute('aria-disabled', 'true');
-      label.textContent = 'Running…';
+      const offline = scenario === 'offline';
+      buttons.forEach(button => button.setAttribute('aria-disabled', 'true'));
       steps.forEach((stage, index) => setStage(stage, index, 'idle'));
+      status.textContent = 'The background service worker is refreshing the event list.';
 
       for (const [index, stage] of steps.entries()) {
+        const isFetch = index === 0;
+        const isPopup = index === steps.length - 1;
+        if (offline && !isFetch && !isPopup) {
+          setStage(stage, index, 'skipped');
+          continue;
+        }
         setStage(stage, index, 'running');
         if (!reduceMotion.matches) {
           await new Promise(resolve => setTimeout(resolve, 560));
         }
+        if (offline && isFetch) {
+          setStage(stage, index, 'failed');
+          status.textContent = 'The API is unavailable. Utelity keeps the last successful refresh.';
+          continue;
+        }
         setStage(stage, index, 'done');
-        status.textContent = stage.dataset.result;
+        status.textContent = offline
+          ? 'The popup displays the saved events and indicates that the list is out of date.'
+          : stage.dataset.result;
       }
 
-      status.textContent = 'Events are ready. A saved copy is available if the API goes offline.';
-      label.textContent = 'Replay pipeline';
-      run.removeAttribute('aria-disabled');
+      buttons.forEach(button => button.removeAttribute('aria-disabled'));
       busy = false;
+    }
+
+    buttons.forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => runPipeline(button.dataset.scenario));
     });
   </script>
 </body>

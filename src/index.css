@@ -330,8 +330,10 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
   border-bottom: 1px solid var(--line);
 }
-.project-media--utelity { background: #e5eefc; cursor: zoom-in; }
-.project-media--utelity img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.project-media--preview { background: #e5eefc; cursor: zoom-in; }
+#capcut-template-agent .project-media--preview { background: #141318; }
+#eduroom .project-media--preview { background: #e5e9fc; }
+.project-media--preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .project-media--certificate img { width: 100%; height: 100%; object-fit: contain; }
 .project-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(18px, 2.55vw, 36px); }
 .project-copy h3 {
