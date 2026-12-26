@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import MoonRover from "./MoonRover";
+import { BlossomBranch, Lanterns } from "./TetDecorations";
 
 export default function Hero() {
   return (
@@ -20,6 +21,8 @@ export default function Hero() {
 
         <MoonRover />
       </div>
+      <Lanterns />
+      <BlossomBranch flower="apricot" />
     </section>
   );
 }
