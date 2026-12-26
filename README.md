@@ -15,9 +15,9 @@ I'm Quyen, also known as **Februus.268**. This portfolio brings together my proj
 
 ## About the site
 
-The portfolio is built with React, TypeScript and Vite. Light and dark follow your device by default. The navigation can switch both the color mode and the site theme (Default, Christmas or Lunar New Year), and it remembers your choices. The homepage’s Canvas 2D short plays automatically, can be paused and displays a still frame when your device requests reduced motion.
+The portfolio is built with React, TypeScript and Vite. Light and dark follow your device by default. The navigation can switch the color mode, and it remembers your choice. The homepage’s Canvas 2D short plays automatically, can be paused and displays a still frame when your device requests reduced motion.
 
-Until a visitor picks a theme, the site follows the season every year: Christmas through December, and Lunar New Year from the 23rd of the last lunar month to the 15th of the first. The dates are set in the inline script in [`index.html`](index.html), and each theme’s styles are in [`src/themes.css`](src/themes.css).
+Seasonal themes switch on by date every year: Christmas through December, and Lunar New Year from the 23rd of the last lunar month to the 15th of the first. The default theme shows on other days. The dates are set in the inline script in [`index.html`](index.html), and each theme’s styles are in [`src/themes.css`](src/themes.css).
 
 ## Run locally
 
