@@ -1,0 +1,17 @@
+[data-theme="mid-autumn"] { --effect: light-dark(#b8610a, #ffc65c); }
+.ma-red { fill: #d93a2b; }
+.ma-orange { fill: #f28a2e; }
+.ma-gold { fill: #f7c04a; }
+.ma-line { fill: none; stroke: #f7c04a; stroke-width: 3; stroke-linejoin: round; }
+.ma-tassel { fill: none; stroke: #d93a2b; stroke-width: 2.4; stroke-linecap: round; }
+.ma-moon { fill: #ffe9a6; stroke: #f3cb6a; stroke-width: 1.4; }
+.ma-halo { fill: #ffd76b; opacity: .22; }
+.ma-crater { fill: #f3cf7c; opacity: .6; }
+.ma-cloud { fill: light-dark(#fff, #3a4256); stroke: light-dark(#d9c9a6, #7683a0); stroke-width: 1.2; }
+.ma-rabbit { fill: #fff; stroke: #c9b48a; stroke-width: 1.2; }
+.ma-ear { fill: #ffc3c3; }
+.ma-stick { fill: none; stroke: light-dark(#8a6236, #b98f5c); stroke-width: 4; stroke-linecap: round; }
+.ma-cake { fill: #d98a35; stroke: #a85f1c; stroke-width: 1.2; }
+.ma-cake-line { fill: none; stroke: #8f4e14; stroke-width: 1.4; stroke-linecap: round; }
+.ma-scale { fill: none; stroke: #ffdf8f; stroke-width: 1.6; stroke-linecap: round; }
+.ma-glow { fill: #ffdf7a; }
