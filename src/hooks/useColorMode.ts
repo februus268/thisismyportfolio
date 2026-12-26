@@ -2,16 +2,12 @@ import { useSyncExternalStore } from "react";
 import { useMediaQuery } from "./useMediaQuery";
 
 const modeKey = "portfolio-theme";
-const themes = ["default", "christmas", "tet-minimalist"] as const;
 const modes = ["system", "light", "dark"] as const;
 
 export type ColorMode = (typeof modes)[number];
 
 const root = document.documentElement;
 const parseMode = (value?: string | null): ColorMode => modes.find((mode) => mode === value) ?? "system";
-
-// The inline script in index.html picks the theme from today's date before first paint.
-const theme = themes.find((name) => name === root.dataset.theme) ?? "default";
 
 // One store for the whole page, so every component that reads the color mode changes together.
 let currentMode = parseMode(root.dataset.mode);
@@ -42,9 +38,9 @@ function setMode(mode: ColorMode) {
   }
 }
 
-export function useTheme() {
+export function useColorMode() {
   const mode = useSyncExternalStore(subscribe, () => currentMode);
   const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
   const dark = mode === "system" ? systemDark : mode === "dark";
-  return { theme, mode, dark, setMode };
+  return { mode, dark, setMode };
 }

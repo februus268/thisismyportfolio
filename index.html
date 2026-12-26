@@ -5,27 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <script>
-      // Runs before first paint. Keep the keys and values in step with src/hooks/useTheme.ts.
+      // Runs before first paint. Keep the color mode key in step with src/hooks/useColorMode.ts.
       (() => {
         const root = document.documentElement;
 
-        // Christmas runs through December. Lunar New Year runs from the 23rd of the last lunar month to the
-        // 15th of the first, read from the browser's lunar calendar so no dates need updating each year.
-        // Browser calendars can be a day off from the Vietnamese one, which this wide window absorbs.
+        // Picks the theme for a date. Each name is a folder in src/themes; a missing one shows the plain page.
         const seasonalTheme = (date) => {
-          if (date.getMonth() === 11) return "christmas";
-          const lunar = new Intl.DateTimeFormat("en-u-ca-chinese", { month: "numeric", day: "numeric" });
-          if (lunar.resolvedOptions().calendar !== "chinese") return "default";
-          const part = (name) => lunar.formatToParts(date).find(({ type }) => type === name)?.value;
-          const month = part("month");
-          const day = Number(part("day"));
-          return (month === "12" && day >= 23) || (month === "1" && day <= 15) ? "tet-minimalist" : "default";
+          const day = (date.getMonth() + 1) * 100 + date.getDate(); // May 1 is 501.
+          const between = (first, last) => day >= first && day <= last;
+
+          if (day >= 1231 || day <= 107) return "new-year";
+          if (between(1201, 1230)) return "christmas";
+          if (between(428, 502) || between(830, 903)) return "national-day";
+          if (between(1025, 1031)) return "halloween";
+
+          // Lunar holidays come from the browser's lunar calendar, so no dates need updating each year.
+          // It can be a day off from the Vietnamese one, which these wide windows absorb.
+          const calendar = new Intl.DateTimeFormat("en-u-ca-chinese", { month: "numeric", day: "numeric" });
+          const part = (name) => calendar.formatToParts(date).find(({ type }) => type === name)?.value;
+          const hasLunar = calendar.resolvedOptions().calendar === "chinese";
+          const lunarMonth = hasLunar ? part("month") : "";
+          const lunarDay = Number(part("day"));
+
+          // Valentine's Day often falls inside the long Lunar New Year window. It gives way only to the
+          // main days, from the 28th of the last month to the 3rd of the first.
+          const mainTet = (lunarMonth === "12" && lunarDay >= 28) || (lunarMonth === "1" && lunarDay <= 3);
+          if (between(212, 214) && !mainTet) return "valentine";
+          if ((lunarMonth === "12" && lunarDay >= 23) || (lunarMonth === "1" && lunarDay <= 15)) return "lunar-new-year";
+          if (lunarMonth === "8" && lunarDay >= 8 && lunarDay <= 16) return "mid-autumn";
+          return "default";
         };
 
         try {
-          root.dataset.theme = seasonalTheme(new Date());
           const mode = localStorage.getItem("portfolio-theme");
           if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+          root.dataset.theme = seasonalTheme(new Date());
         } catch {}
       })();
     </script>

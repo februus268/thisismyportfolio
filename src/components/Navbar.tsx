@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
-import { useTheme } from "../hooks/useTheme";
-import SantaHat from "./SantaHat";
-import { LogoBlossom } from "./TetDecorations";
+import { useColorMode } from "../hooks/useColorMode";
+import Decoration from "../seasonal/Decoration";
 
 const sections = [
   ["#about", "About"],
@@ -19,7 +18,7 @@ const choices = [
 ] as const;
 
 function ColorModePicker() {
-  const { mode, setMode } = useTheme();
+  const { mode, setMode } = useColorMode();
 
   return (
     <fieldset className="theme-picker">
@@ -42,7 +41,6 @@ function ColorModePicker() {
 }
 
 export default function Navbar() {
-  const { theme } = useTheme();
   const dialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,7 +63,7 @@ export default function Navbar() {
     <header className="site-header nav-centre">
       <div className="wrap nav-inner">
         <a href="#home" className="brand" aria-label="Februus.268, home">
-          <span className="brand-mark" aria-hidden="true">f<span>.</span>{theme === "christmas" && <SantaHat className="santa-hat" />}<LogoBlossom /></span>
+          <span className="brand-mark" aria-hidden="true">f<span>.</span><Decoration slot="Logo" /></span>
           <span className="brand-name" aria-hidden="true">Februus.268</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
