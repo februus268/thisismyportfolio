@@ -2,6 +2,7 @@ import { Flower } from "lucide-react";
 import type { SeasonalTheme } from "../../seasonal/Decoration";
 import Effects from "../../seasonal/Effects";
 import { CardMark, Corner, Fireworks, Hanging, LogoBadge, Particles, Sky } from "../../seasonal/parts";
+import { robot } from "./robot";
 import "./lunar-new-year.css";
 
 type FlowerKind = "apricot" | "peach";
@@ -101,6 +102,7 @@ const lantern = (
 const petal = <path className="tet-petal-shape" d={petalPath} transform="translate(0 7)" />;
 
 export default {
+  robot,
   Logo: () => <LogoBadge className="tet-apricot"><Blossom x={0} y={0} /></LogoBadge>,
   Hero: () => (
     <>

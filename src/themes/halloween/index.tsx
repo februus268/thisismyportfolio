@@ -2,6 +2,7 @@ import { Ghost as GhostIcon } from "lucide-react";
 import type { SeasonalTheme } from "../../seasonal/Decoration";
 import Effects from "../../seasonal/Effects";
 import { CardMark, Corner, Hanging, LogoBadge, Particles, Sky } from "../../seasonal/parts";
+import { robot } from "./robot";
 import "./halloween.css";
 
 const batPath = "M0-1L1.2-4L2.2-2C4-6 8-6 10-3C8-3 7-1 7 1C5-1 4 0 3 2C2 1 1 2 0 4C-1 2-2 1-3 2C-4 0-5-1-7 1C-7-1-8-3-10-3C-8-6-4-6-2.2-2L-1.2-4Z";
@@ -110,6 +111,7 @@ const skyBats = [
 ];
 
 export default {
+  robot,
   Logo: () => <LogoBadge><Pumpkin scale={1.55} /></LogoBadge>,
   Hero: () => (
     <>
