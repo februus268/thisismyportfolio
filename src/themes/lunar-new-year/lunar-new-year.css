@@ -1,0 +1,16 @@
+[data-theme="lunar-new-year"] {
+  --effect: light-dark(#c0322b, #ffc94d);
+  --tet-red: #cf2e2e;
+  --tet-gold: #f2b632;
+}
+.tet-apricot { --petal: #ffd043; --petal-edge: #dd9a12; --petal-heart: #c8501c; }
+.tet-peach { --petal: #ffb0c6; --petal-edge: #e0688f; --petal-heart: #b52a5b; }
+.tet-petal-shape { fill: var(--petal); stroke: var(--petal-edge); stroke-width: .8; }
+.tet-stamen { fill: var(--petal-heart); stroke: var(--petal-heart); stroke-width: .7; }
+.tet-stamen circle, .tet-flower-heart { fill: var(--petal-heart); stroke: none; }
+.tet-wood { fill: none; stroke: light-dark(#7b5943, #a98368); stroke-linecap: round; }
+.tet-leaf { fill: light-dark(#7fa650, #8fb765); }
+.tet-red { fill: var(--tet-red); }
+.tet-gold { fill: var(--tet-gold); }
+.tet-gold-line { fill: none; stroke: var(--tet-gold); stroke-width: 1.2; }
+.tet-tassel { fill: none; stroke: var(--tet-red); stroke-width: 2.4; stroke-linecap: round; }

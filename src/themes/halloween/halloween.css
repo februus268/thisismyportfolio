@@ -1,0 +1,15 @@
+[data-theme="halloween"] { --effect: light-dark(#c2540a, #ff9a3d); }
+.hw-pumpkin { fill: #f07f1f; stroke: #c55f0c; stroke-width: .5; }
+.hw-stem { fill: #5d8a3c; }
+.hw-face { fill: #4a2208; }
+.hw-face--lit { fill: #ffe07a; }
+.hw-bat { fill: light-dark(#40305a, #a78bd6); }
+.hw-sky-bat { fill: #0d0b16; }
+.hw-web { fill: none; stroke: light-dark(#8d8799, #a9a3b8); stroke-width: 1.2; stroke-linecap: round; }
+.hw-spider { fill: light-dark(#332847, #b7a1dc); }
+.hw-leg { fill: none; stroke: light-dark(#332847, #b7a1dc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hw-ghost { fill: #fff; stroke: light-dark(#a8a3b8, #d5d0e2); stroke-width: 1.4; stroke-linejoin: round; }
+.hw-dark { fill: #332847; }
+.hw-leaf { fill: #d9822b; }
+.hw-candy { fill: #9b5fd0; }
+.hw-candy-stripe { fill: none; stroke: #fff; stroke-width: 1.6; }

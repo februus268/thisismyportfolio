@@ -3,7 +3,7 @@ import capcutPreview from "../assets/capcut-template-agent-preview.png";
 import eduRoomPreview from "../assets/eduroom-macos-preview.jpg";
 import award from "../assets/vietgoo-award.webp";
 import utelityPreview from "../assets/utelity-macos-preview.jpg";
-import { BlossomSprig } from "./TetDecorations";
+import Decoration from "../seasonal/Decoration";
 
 const projects = [
   {
@@ -81,19 +81,19 @@ const projects = [
   },
 ];
 
-function ProjectArtwork({ image, name, flower }: { image: (typeof projects)[number]["image"]; name: string; flower: "apricot" | "peach" }) {
+function ProjectArtwork({ image, name, index }: { image: (typeof projects)[number]["image"]; name: string; index: number }) {
   const screenshot = <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />;
 
   if (image.appearance === "preview") {
     return (
       <a className="project-media project-media--preview" href={image.src} target="_blank" rel="noreferrer" aria-label={`Open the full ${name} preview`} data-visual>
         {screenshot}
-        <BlossomSprig flower={flower} />
+        <Decoration slot="Card" index={index} />
       </a>
     );
   }
 
-  return <div className="project-media project-media--certificate" data-visual>{screenshot}<BlossomSprig flower={flower} /></div>;
+  return <div className="project-media project-media--certificate" data-visual>{screenshot}<Decoration slot="Card" index={index} /></div>;
 }
 
 export default function Projects() {
@@ -107,7 +107,7 @@ export default function Projects() {
         <div className="project-list">
           {projects.map(({ id, name, date, dateLabel, description, detail, technologies, image, url, linkLabel, demo }, index) => (
             <article className="project-card" id={id} key={id} data-reveal>
-              <ProjectArtwork image={image} name={name} flower={index % 2 ? "peach" : "apricot"} />
+              <ProjectArtwork image={image} name={name} index={index} />
               <div className="project-copy">
                 <p className="eyebrow"><time dateTime={date}>{dateLabel}</time></p>
                 <h3>{name}</h3>

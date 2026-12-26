@@ -1,0 +1,15 @@
+[data-theme="new-year"] { --effect: light-dark(#a86f00, #ffd15c); }
+.ny-gold { fill: #f3b83a; }
+.ny-blue { fill: #4a7de0; }
+.ny-pink { fill: #f0668f; }
+.ny-teal { fill: #2fb3a3; }
+.ny-ribbon { fill: none; stroke-width: 3; stroke-linecap: round; }
+.ny-ribbon--gold { stroke: #f3b83a; }
+.ny-ribbon--blue { stroke: #4a7de0; }
+.ny-ribbon--pink { stroke: #f0668f; }
+.ny-shine { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: .65; }
+.ny-face { fill: #fffdf5; stroke: #f3b83a; stroke-width: 4; }
+.ny-hand { fill: none; stroke: #2a2f45; stroke-width: 2.2; stroke-linecap: round; }
+.ny-glass { fill: light-dark(#dfeaf5b3, #dfeaf540); stroke: light-dark(#8193a8, #c9d6e4); stroke-width: 1.6; stroke-linejoin: round; }
+.ny-wine { fill: #f7cf6b; }
+.ny-pale { fill: #ffe9ad; }
