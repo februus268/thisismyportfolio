@@ -1,0 +1,145 @@
+/*
+ * Seasonal themes, selected with <html data-theme="...">.
+ * Light and dark are separate (data-mode), so each theme can define both with light-dark().
+ * The default theme is the set of properties at the top of index.css.
+ */
+
+/* ---------- Christmas ---------- */
+[data-theme="christmas"] { --effect: light-dark(#2f6596, #a9d3f5); }
+.santa-hat {
+  position: absolute;
+  top: -15px;
+  left: -11px;
+  width: 32px;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+[data-theme="christmas"] .project-media::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -8px 3px auto;
+  height: 24px;
+  border-radius: 12px 12px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='24' viewBox='0 0 220 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H220V12C206 12 204 18 190 18S172 11 156 11 138 22 120 22 102 13 86 13 70 17 56 17 38 10 26 10 12 12 0 12Z' fill='%23fff'/%3E%3Cpath d='M0 12C12 12 14 10 26 10S42 17 56 17 70 13 86 13 102 22 120 22 140 11 156 11 176 18 190 18 206 12 220 12' fill='none' stroke='%23cfdbe8' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 220px 100% round no-repeat;
+  filter: drop-shadow(0 1px 2px rgb(40 60 85 / .28));
+  pointer-events: none;
+}
+
+/* ---------- Tết Minimalist: colours and type ---------- */
+[data-theme="tet-minimalist"] {
+  /* Source palette */
+  --tet-cream: #faf6f0;
+  --tet-lacquer: #5c1616;
+  --tet-ink: #1f1c18;
+  --tet-paper: #f5efe6;
+  --tet-gold: #c5a059;
+  --tet-gold-bright: #d4af37;
+  --tet-hairline: rgb(197 160 89 / .3);
+}
+/*
+ * Lacquer surfaces reuse the same tokens with a dark color-scheme. The tokens must be declared again on
+ * those elements, because the build compiles light-dark() to variables that resolve where they are declared.
+ */
+[data-theme="tet-minimalist"] :is(.contact-section, .project-card:first-child) { color-scheme: dark; }
+:root[data-theme="tet-minimalist"],
+[data-theme="tet-minimalist"] :is(.contact-section, .project-card:first-child) {
+  /* Champagne gold is too pale for text on cream, so light mode uses a darker gold there. */
+  --tet-gold-text: light-dark(#80601f, #e2c27c);
+  --bg: light-dark(var(--tet-cream), var(--tet-lacquer));
+  --card: light-dark(#fffdf9, #6b1e1c);
+  --panel: light-dark(#f5eee4, #521313);
+  --ink: light-dark(var(--tet-ink), var(--tet-paper));
+  --muted: light-dark(#665e53, #dcc8b6);
+  --line: var(--tet-hairline);
+  --line-strong: light-dark(#a1803f, var(--tet-gold));
+  --accent: light-dark(#8a2020, #e2c27c);
+  --action: light-dark(var(--tet-lacquer), var(--tet-gold-bright));
+  --action-ink: light-dark(var(--tet-paper), var(--tet-ink));
+  --effect: var(--tet-gold-text);
+  --radius: 2px;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-text: "Plus Jakarta Sans", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -.015em;
+}
+
+/* ---------- Tết Minimalist: components ---------- */
+[data-theme="tet-minimalist"] {
+  .contact-section, .project-card { background: var(--bg); color: var(--ink); }
+
+  h1, h2:not(.eyebrow), h3, .contact-inner .mo-wh__text {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -.015em;
+    line-height: 1.12;
+  }
+  .hero h1 { line-height: 1.06; }
+  .hero-role { font-weight: 500; letter-spacing: 0; }
+  .eyebrow {
+    font-family: var(--font-text);
+    font-size: .74rem;
+    letter-spacing: .12em;
+    color: var(--tet-gold-text);
+  }
+  .tag-list li { font-family: var(--font-text); border-radius: 1px; background: transparent; }
+  .btn { border-radius: 2px; font-weight: 550; }
+  .project-link { font-weight: 600; }
+  .lucide { stroke-width: 1.25px; }
+
+  .hero { background: var(--bg); position: relative; }
+  .hero-name > span { width: 24px; height: 1px; border-radius: 0; background: var(--tet-gold); }
+  .moon-rover { overflow: visible; border-color: var(--tet-gold); outline: 1px solid var(--tet-hairline); outline-offset: 8px; }
+  .section { padding-block: clamp(76px, 14vh, 168px); }
+  .projects-section .section-heading { position: relative; }
+  .contact-section { position: relative; }
+
+  .project-list { gap: clamp(40px, 8vh, 88px); }
+  .project-card { padding: clamp(20px, 3.4vw, 48px); border: 1px solid var(--line); }
+
+  /* Motifs */
+  .tet-branch, .tet-envelopes, .tet-petal svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .tet-branch, .tet-envelopes { position: absolute; color: light-dark(#b08a42, var(--tet-gold)); pointer-events: none; }
+  .tet-branch { top: var(--header-height); right: 0; width: clamp(190px, 25vw, 360px); }
+  .tet-branch--contact { top: 0; opacity: .75; }
+  .tet-envelopes { right: 0; bottom: 0; width: clamp(54px, 6vw, 80px); }
+  .tet-envelopes-front { fill: light-dark(var(--tet-lacquer), #7a2422); stroke: var(--tet-gold); }
+  .tet-seal {
+    display: inline-grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    margin-left: 8px;
+    border: 1px solid #f5efe6;
+    outline: 1px solid #8a2020;
+    background: #8a2020;
+    color: #f5efe6;
+    font: 500 .84rem/1 var(--font-display);
+    transform: rotate(-3deg);
+  }
+
+  @media (max-width: 760px) {
+    .tet-envelopes { display: none; }
+  }
+}
+
+/* ---------- Tết Minimalist: falling petals and gold dust ---------- */
+.tet-fall { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; contain: strict; }
+.tet-fall span { position: absolute; top: -24px; animation: tet-fall linear infinite; }
+.tet-dust { border-radius: 50%; background: var(--tet-gold); opacity: .55; }
+.tet-petal { color: var(--tet-gold); opacity: .75; }
+.tet-petal svg { display: block; width: 100%; height: 100%; }
+@keyframes tet-fall {
+  25% { transform: translate3d(22px, 27vh, 0) rotate(70deg); }
+  50% { transform: translate3d(-10px, 54vh, 0) rotate(150deg); }
+  75% { transform: translate3d(26px, 81vh, 0) rotate(230deg); }
+  to { transform: translate3d(0, calc(100vh + 48px), 0) rotate(320deg); }
+}
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }

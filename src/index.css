@@ -32,8 +32,8 @@
   scroll-padding-top: var(--header-height);
 }
 
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-mode="light"] { color-scheme: light; }
+:root[data-mode="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; min-width: 0; line-height: 1.55; }
@@ -148,6 +148,25 @@ main:focus-visible { outline-offset: -2px; }
 .theme-picker label:hover > span { color: var(--ink); }
 .theme-picker input:checked + span { background: var(--card); color: var(--accent); box-shadow: 0 0 0 1px var(--line); }
 .theme-picker input:focus-visible { outline-offset: -2px; }
+.theme-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--accent);
+}
+.theme-switcher:hover { border-color: var(--line-strong); }
+.theme-switcher:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-switcher select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-switcher-name { display: none; }
+.theme-switcher--menu { width: 100%; height: 54px; margin-top: 24px; }
+.theme-switcher--menu .theme-switcher-name { display: inline; color: var(--ink); }
 .icon-button { background: var(--card); border: 1px solid var(--line); }
 .icon-button:hover { background: var(--panel); }
 .menu-toggle { display: none; }
@@ -443,27 +462,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 
 .contact-note { margin-top: 22px; max-width: 45ch; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.2rem); }
 
-/* Christmas theme */
-.santa-hat {
-  position: absolute;
-  top: -15px;
-  left: -11px;
-  width: 32px;
-  transform: rotate(-20deg);
-  pointer-events: none;
-}
-.project-media::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: -8px 3px auto;
-  height: 24px;
-  border-radius: 12px 12px 0 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='24' viewBox='0 0 220 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H220V12C206 12 204 18 190 18S172 11 156 11 138 22 120 22 102 13 86 13 70 17 56 17 38 10 26 10 12 12 0 12Z' fill='%23fff'/%3E%3Cpath d='M0 12C12 12 14 10 26 10S42 17 56 17 70 13 86 13 102 22 120 22 140 11 156 11 176 18 190 18 206 12 220 12' fill='none' stroke='%23cfdbe8' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 220px 100% round no-repeat;
-  filter: drop-shadow(0 1px 2px rgb(40 60 85 / .28));
-  pointer-events: none;
-}
-.snow-toggle {
+.effect-toggle {
   position: fixed;
   left: max(16px, env(safe-area-inset-left));
   bottom: max(16px, env(safe-area-inset-bottom));
@@ -479,12 +478,12 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   color: var(--muted);
   transition: color 150ms ease, border-color 150ms ease;
 }
-.snow-toggle:hover { border-color: var(--line-strong); color: var(--ink); }
-.snow-toggle[aria-pressed="true"] { color: light-dark(#2f6596, #a9d3f5); }
-@media print { .snow-toggle { display: none; } }
+.effect-toggle:hover { border-color: var(--line-strong); color: var(--ink); }
+.effect-toggle[aria-pressed="true"] { color: var(--effect, var(--accent)); }
+@media print { .effect-toggle { display: none; } }
 /* Keep the footer clear of the button where the page gutter is too narrow for it. */
 @media (max-width: 1240px) {
-  body:has(.snow-toggle) .footer-bar { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  body:has(.effect-toggle) .footer-bar { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -538,10 +537,15 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   .project-card, .project-card:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .project-card:nth-child(even) .project-media { order: 0; }
 }
+@media (max-width: 900px) {
+  .nav-inner { gap: 12px; }
+  .desktop-nav { gap: 10px; }
+}
 @media (max-width: 760px) {
   :root { --header-height: 67px; }
   .nav-inner { grid-template-columns: 1fr auto; }
   .desktop-nav { display: none; }
+  .theme-switcher--bar { display: none; }
   .menu-toggle { display: grid; }
   .hero { padding-block: calc(var(--header-height) + 40px) 40px; }
   .hero-inner, .about-layout { grid-template-columns: 1fr; }

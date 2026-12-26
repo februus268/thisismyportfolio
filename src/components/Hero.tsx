@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import MoonRover from "./MoonRover";
+import { BlossomBranch, SealStamp } from "./TetDecorations";
 
 export default function Hero() {
   return (
@@ -15,11 +16,13 @@ export default function Hero() {
           <div className="hero-actions">
             <a className="btn btn--primary" href="#about">About me <ArrowDown size={16} aria-hidden="true" /></a>
             <a className="btn btn--secondary" href="#projects">See projects <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <SealStamp />
           </div>
         </div>
 
         <MoonRover />
       </div>
+      <BlossomBranch />
     </section>
   );
 }
