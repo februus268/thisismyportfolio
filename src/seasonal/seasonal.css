@@ -1,0 +1,86 @@
+/*
+ * Layout and motion shared by the seasonal themes. The date script in index.html sets <html data-theme>,
+ * and each theme's own colors and art are in src/themes/<name>. Themes add decorations only; the page
+ * keeps its own colors and fonts.
+ */
+
+/* Hanging ornaments and corner art sit in the hero and contact sections, behind the text. */
+.hero, .contact-section { position: relative; }
+.hero-inner, .contact-inner { position: relative; z-index: 1; }
+
+.decor-string { fill: none; stroke: light-dark(#a5782a, #e0b055); stroke-width: 1.2; }
+.decor-corner { position: absolute; z-index: 2; top: var(--header-height); right: 0; width: clamp(200px, 27vw, 400px); pointer-events: none; }
+.contact-section .decor-corner { top: 0; }
+.decor-card { position: absolute; z-index: 1; top: -26px; left: -20px; width: 88px; pointer-events: none; }
+.project-card:nth-child(even) .decor-card { right: -20px; left: auto; transform: scaleX(-1); }
+.decor-logo { position: absolute; top: -10px; right: -10px; width: 24px; pointer-events: none; }
+
+.decor-hanging {
+  position: absolute;
+  top: var(--header-height);
+  left: var(--gutter);
+  display: flex;
+  align-items: start;
+  gap: 14px;
+  pointer-events: none;
+}
+.decor-hang { width: auto; transform-origin: top; }
+.decor-hang--large { height: clamp(90px, 18vh, 190px); }
+.decor-hang--small { height: clamp(66px, 13vh, 136px); }
+
+.decor-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.decor-sky svg { position: absolute; }
+.decor-burst { translate: -50% -50%; opacity: 0; fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linecap: round; }
+
+.decor-particles { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; contain: strict; }
+.decor-particles span { position: absolute; top: -28px; opacity: .85; }
+.decor-particles--rise span { top: auto; bottom: -28px; }
+.decor-particles svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+@media (max-width: 1040px) {
+  .decor-card { left: -14px; width: 70px; top: -20px; }
+  .project-card:nth-child(even) .decor-card { right: -14px; }
+}
+@media (max-width: 760px) {
+  /* Clear space above the name for the hanging and corner art. Christmas has neither. */
+  :root:not([data-theme="default"], [data-theme="christmas"]) .hero { padding-top: calc(var(--header-height) + 118px); }
+  .decor-corner { z-index: 0; }
+  .decor-hang--large { height: 104px; }
+  .decor-hang--small { height: 76px; }
+  .decor-particles span:nth-child(5n), .decor-particles span:nth-child(5n + 1) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .decor-particles span { animation: decor-fall linear infinite; }
+  .decor-particles--rise span { animation-name: decor-rise; }
+  .decor-hang, .decor-swing { animation: decor-swing 4.6s ease-in-out infinite alternate; }
+  .decor-hang--small { animation-duration: 3.8s; animation-delay: -2s; }
+  .decor-swing--late { animation-delay: -1.7s; }
+  .decor-burst { animation: decor-burst 7s ease-out infinite; }
+}
+/* The effects button stops every decoration that moves, not only the particles. */
+html:has(.effect-toggle[aria-pressed="false"]) :is([class*="decor-"], .decor-sky *) { animation: none; }
+
+@keyframes decor-fall {
+  25% { transform: translate3d(34px, 27vh, 0) rotate(80deg); }
+  50% { transform: translate3d(-16px, 54vh, 0) rotate(170deg); }
+  75% { transform: translate3d(38px, 81vh, 0) rotate(250deg); }
+  to { transform: translate3d(0, calc(100vh + 56px), 0) rotate(340deg); }
+}
+/* Rising particles stay upright, because most of them have a top and a bottom. */
+@keyframes decor-rise {
+  25% { transform: translate3d(22px, -27vh, 0) rotate(6deg); }
+  50% { transform: translate3d(-14px, -54vh, 0) rotate(-6deg); }
+  75% { transform: translate3d(24px, -81vh, 0) rotate(6deg); }
+  to { transform: translate3d(0, calc(-100vh - 56px), 0) rotate(0); }
+}
+@keyframes decor-swing {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+@keyframes decor-burst {
+  0% { transform: scale(.05); opacity: 0; }
+  5% { opacity: 1; }
+  18% { transform: scale(1); opacity: .9; }
+  32%, to { transform: scale(1.12) translateY(3%); opacity: 0; }
+}

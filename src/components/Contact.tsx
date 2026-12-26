@@ -1,7 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import Footer from "./Footer";
-import { BlossomBranch } from "./TetDecorations";
+import Decoration from "../seasonal/Decoration";
 
 export default function Contact() {
   return (
@@ -22,7 +22,7 @@ export default function Contact() {
           </a>
         </div>
       </div>
-      <BlossomBranch flower="peach" className="tet-branch--contact" />
+      <Decoration slot="Contact" />
       <Footer />
     </footer>
   );
