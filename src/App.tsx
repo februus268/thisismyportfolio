@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-import ChristmasTheme from "./components/ChristmasTheme";
-import TetDecorations from "./components/TetDecorations";
+import Decoration from "./seasonal/Decoration";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -9,10 +8,8 @@ import Education from "./components/Education";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import { useScrollReveal } from "./hooks/useScrollReveal";
-import { useTheme } from "./hooks/useTheme";
 
 export default function App() {
-  const { theme } = useTheme();
   useScrollReveal();
 
   useEffect(() => {
@@ -35,8 +32,7 @@ export default function App() {
         <Skills />
       </main>
       <Contact />
-      {theme === "christmas" && <ChristmasTheme />}
-      {theme === "tet-minimalist" && <TetDecorations />}
+      <Decoration slot="Page" />
     </>
   );
 }

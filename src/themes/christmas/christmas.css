@@ -1,0 +1,20 @@
+[data-theme="christmas"] { --effect: light-dark(#2f6596, #a9d3f5); }
+.santa-hat {
+  position: absolute;
+  top: -15px;
+  left: -11px;
+  width: 32px;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+[data-theme="christmas"] .project-media::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -8px 3px auto;
+  height: 24px;
+  border-radius: 12px 12px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='24' viewBox='0 0 220 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H220V12C206 12 204 18 190 18S172 11 156 11 138 22 120 22 102 13 86 13 70 17 56 17 38 10 26 10 12 12 0 12Z' fill='%23fff'/%3E%3Cpath d='M0 12C12 12 14 10 26 10S42 17 56 17 70 13 86 13 102 22 120 22 140 11 156 11 176 18 190 18 206 12 220 12' fill='none' stroke='%23cfdbe8' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 220px 100% round no-repeat;
+  filter: drop-shadow(0 1px 2px rgb(40 60 85 / .28));
+  pointer-events: none;
+}
