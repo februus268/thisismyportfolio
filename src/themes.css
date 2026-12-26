@@ -1,5 +1,5 @@
 /*
- * Seasonal themes, selected with <html data-theme="...">.
+ * Seasonal themes, applied with <html data-theme="..."> by the date script in index.html.
  * Light and dark are separate (data-mode), so each theme can define both with light-dark().
  * The default theme is the set of properties at the top of index.css.
  */
@@ -113,5 +113,3 @@ html:has(.effect-toggle[aria-pressed="false"]) :is(.tet-lantern, .tet-swing, .te
   18% { transform: scale(1); opacity: .9; }
   32%, to { transform: scale(1.12) translateY(3%); opacity: 0; }
 }
-
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }

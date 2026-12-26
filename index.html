@@ -23,12 +23,9 @@
         };
 
         try {
-          root.dataset.season = seasonalTheme(new Date());
-          root.dataset.theme = root.dataset.season;
+          root.dataset.theme = seasonalTheme(new Date());
           const mode = localStorage.getItem("portfolio-theme");
           if (mode === "light" || mode === "dark") root.dataset.mode = mode;
-          const theme = localStorage.getItem("portfolio-site-theme");
-          if (["default", "christmas", "tet-minimalist"].includes(theme)) root.dataset.theme = theme;
         } catch {}
       })();
     </script>
