@@ -2,6 +2,7 @@ import { PartyPopper } from "lucide-react";
 import type { SeasonalTheme } from "../../seasonal/Decoration";
 import Effects from "../../seasonal/Effects";
 import { CardMark, Corner, Fireworks, Hanging, LogoBadge, Particles, Sky, Star } from "../../seasonal/parts";
+import { robot } from "./robot";
 import "./new-year.css";
 
 const colors = ["gold", "blue", "pink", "teal"] as const;
@@ -85,6 +86,7 @@ function Toast() {
 const bits = [[30, 8, "pink"], [44, 18, "blue"], [58, 6, "gold"], [66, 24, "teal"], [50, 32, "pink"], [72, 12, "pink"], [38, 4, "teal"]] as const;
 
 export default {
+  robot,
   Logo: () => (
     <LogoBadge>
       <g transform="rotate(24)">
