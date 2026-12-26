@@ -1,17 +1,36 @@
 <!doctype html>
-<html lang="en" data-theme="christmas" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="en" data-theme="default" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <script>
-      try {
-        // Keep in step with src/hooks/useTheme.ts. The data-theme on <html> is the theme for new visitors.
-        const mode = localStorage.getItem("portfolio-theme");
-        if (mode === "light" || mode === "dark") document.documentElement.dataset.mode = mode;
-        const theme = localStorage.getItem("portfolio-site-theme");
-        if (["default", "christmas", "tet-minimalist"].includes(theme)) document.documentElement.dataset.theme = theme;
-      } catch {}
+      // Runs before first paint. Keep the keys and values in step with src/hooks/useTheme.ts.
+      (() => {
+        const root = document.documentElement;
+
+        // Christmas runs through December. Lunar New Year runs from the 23rd of the last lunar month to the
+        // 15th of the first, read from the browser's lunar calendar so no dates need updating each year.
+        // Browser calendars can be a day off from the Vietnamese one, which this wide window absorbs.
+        const seasonalTheme = (date) => {
+          if (date.getMonth() === 11) return "christmas";
+          const lunar = new Intl.DateTimeFormat("en-u-ca-chinese", { month: "numeric", day: "numeric" });
+          if (lunar.resolvedOptions().calendar !== "chinese") return "default";
+          const part = (name) => lunar.formatToParts(date).find(({ type }) => type === name)?.value;
+          const month = part("month");
+          const day = Number(part("day"));
+          return (month === "12" && day >= 23) || (month === "1" && day <= 15) ? "tet-minimalist" : "default";
+        };
+
+        try {
+          root.dataset.season = seasonalTheme(new Date());
+          root.dataset.theme = root.dataset.season;
+          const mode = localStorage.getItem("portfolio-theme");
+          if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+          const theme = localStorage.getItem("portfolio-site-theme");
+          if (["default", "christmas", "tet-minimalist"].includes(theme)) root.dataset.theme = theme;
+        } catch {}
+      })();
     </script>
     <title>Portfolio - NV Cong Quyen</title>
     <meta name="description" content="The personal portfolio of Ngô Võ Công Quyến (februus), featuring projects, experience and interests in software development, infrastructure and applied AI." />
