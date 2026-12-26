@@ -1,3 +1,4 @@
+import { Fireworks } from "./TetDecorations";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { createMoonScene, sceneWidth, sceneHeight, stillTime } from "./moonRoverScene";
@@ -91,6 +92,7 @@ export default function MoonRover() {
         role="img"
         aria-label="A little robot catches a falling star and gets lifted off the moon before waving it goodbye."
       />
+      <Fireworks />
       {ready && (
         <button
           className="moon-rover-control"

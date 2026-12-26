@@ -22,7 +22,7 @@ export default function Contact() {
           </a>
         </div>
       </div>
-      <BlossomBranch className="tet-branch--contact" />
+      <BlossomBranch flower="peach" className="tet-branch--contact" />
       <Footer />
     </footer>
   );

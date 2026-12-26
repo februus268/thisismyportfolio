@@ -3,7 +3,7 @@ import capcutPreview from "../assets/capcut-template-agent-preview.png";
 import eduRoomPreview from "../assets/eduroom-macos-preview.jpg";
 import award from "../assets/vietgoo-award.webp";
 import utelityPreview from "../assets/utelity-macos-preview.jpg";
-import { RedEnvelopes } from "./TetDecorations";
+import { BlossomSprig } from "./TetDecorations";
 
 const projects = [
   {
@@ -81,18 +81,19 @@ const projects = [
   },
 ];
 
-function ProjectArtwork({ image, name }: { image: (typeof projects)[number]["image"]; name: string }) {
+function ProjectArtwork({ image, name, flower }: { image: (typeof projects)[number]["image"]; name: string; flower: "apricot" | "peach" }) {
   const screenshot = <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />;
 
   if (image.appearance === "preview") {
     return (
       <a className="project-media project-media--preview" href={image.src} target="_blank" rel="noreferrer" aria-label={`Open the full ${name} preview`} data-visual>
         {screenshot}
+        <BlossomSprig flower={flower} />
       </a>
     );
   }
 
-  return <div className="project-media project-media--certificate" data-visual>{screenshot}</div>;
+  return <div className="project-media project-media--certificate" data-visual>{screenshot}<BlossomSprig flower={flower} /></div>;
 }
 
 export default function Projects() {
@@ -102,12 +103,11 @@ export default function Projects() {
         <div className="section-heading" data-reveal>
           <h2 id="projects-title">Selected projects</h2>
           <p>Tools and prototypes I’ve built to solve problems and try out ideas.</p>
-          <RedEnvelopes />
         </div>
         <div className="project-list">
-          {projects.map(({ id, name, date, dateLabel, description, detail, technologies, image, url, linkLabel, demo }) => (
+          {projects.map(({ id, name, date, dateLabel, description, detail, technologies, image, url, linkLabel, demo }, index) => (
             <article className="project-card" id={id} key={id} data-reveal>
-              <ProjectArtwork image={image} name={name} />
+              <ProjectArtwork image={image} name={name} flower={index % 2 ? "peach" : "apricot"} />
               <div className="project-copy">
                 <p className="eyebrow"><time dateTime={date}>{dateLabel}</time></p>
                 <h3>{name}</h3>

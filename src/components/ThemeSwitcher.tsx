@@ -4,7 +4,7 @@ import { useTheme, type Theme } from "../hooks/useTheme";
 const options = [
   { value: "default", label: "Default", Icon: Palette },
   { value: "christmas", label: "Christmas", Icon: Snowflake },
-  { value: "tet-minimalist", label: "Tết Minimalist", Icon: Flower },
+  { value: "tet-minimalist", label: "Lunar New Year", Icon: Flower },
 ] as const;
 
 /** A native select under a styled face, so keyboard and mobile pickers work as usual. */

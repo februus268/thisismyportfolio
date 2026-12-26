@@ -5,96 +5,185 @@ import { useStoredToggle } from "../hooks/useStoredToggle";
 import { useTheme } from "../hooks/useTheme";
 import EffectToggle from "./EffectToggle";
 
-const fontsUrl = "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&family=Plus+Jakarta+Sans:wght@400..700&display=swap";
-const petalPath = "M0 0C-7-4-8-13-2-15L0-13L2-15C8-13 7-4 0 0Z";
+// Every motif is decorative and wordless, so it suits any page language.
+
+type FlowerKind = "apricot" | "peach";
+type Spot = { x: number; y: number; scale?: number; turn?: number };
+
+const petalPath = "M0 1C-8-2-9-13-3-15Q0-16 0-14Q0-16 3-15C9-13 8-2 0 1Z";
 
 function TetOnly({ children }: { children: ReactNode }) {
   return useTheme().theme === "tet-minimalist" ? children : null;
 }
 
-function Blossom({ x, y, scale = 1, turn = 0 }: { x: number; y: number; scale?: number; turn?: number }) {
+function Blossom({ x, y, scale = 1, turn = 0 }: Spot) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${scale})`}>
       {[0, 72, 144, 216, 288].map((angle) => (
-        <g key={angle} transform={`rotate(${angle})`}>
-          <path d={petalPath} />
-          <path d="M0-2V-7" transform="rotate(36)" />
-          <circle cx="0" cy="-8" r=".7" transform="rotate(36)" fill="currentColor" />
+        <path key={angle} className="tet-petal-shape" d={petalPath} transform={`rotate(${angle})`} />
+      ))}
+      {[36, 108, 180, 252, 324].map((angle) => (
+        <g key={angle} className="tet-stamen" transform={`rotate(${angle})`}>
+          <path d="M0 0V-6" />
+          <circle cy="-7" r="1" />
         </g>
       ))}
+      <circle className="tet-flower-heart" r="2" />
     </g>
   );
 }
 
-/** Fine-line apricot branch, drawn to grow out of a top-right corner. */
-export function BlossomBranch({ className = "" }: { className?: string }) {
+function HangingEnvelope({ x, y, length }: { x: number; y: number; length: number }) {
   return (
-    <TetOnly>
-      <svg className={`tet-branch ${className}`} viewBox="0 0 320 220" aria-hidden="true" focusable="false">
-        <path d="M320 18C282 26 262 48 226 54S164 62 134 88 84 126 40 134" />
-        <path d="M262 40C250 22 236 14 214 10M226 54C222 82 206 98 196 128M134 88C112 78 96 76 74 82M196 128C190 142 188 152 190 166" />
-        <Blossom x={214} y={10} scale={0.72} turn={20} />
-        <Blossom x={226} y={54} scale={1.15} turn={-12} />
-        <Blossom x={134} y={88} turn={30} />
-        <Blossom x={197} y={126} scale={0.82} turn={8} />
-        <circle cx="74" cy="82" r="3.5" />
-        <circle cx="40" cy="134" r="3.5" />
-        <circle cx="190" cy="169" r="3" />
-        <circle cx="170" cy="66" r="2.5" />
-        <circle cx="96" cy="117" r="2.5" />
-      </svg>
-    </TetOnly>
-  );
-}
-
-/** Two overlapping lì xì envelopes reduced to rectangles, a flap and a coin. */
-export function RedEnvelopes() {
-  return (
-    <TetOnly>
-      <svg className="tet-envelopes" viewBox="0 0 84 96" aria-hidden="true" focusable="false">
-        <rect x="30" y="7" width="46" height="72" rx="1" transform="rotate(9 53 43)" />
-        <g className="tet-envelopes-front">
-          <rect x="8" y="16" width="46" height="72" rx="1" />
-          <path d="M8 16L31 38L54 16" />
-          <circle cx="31" cy="38" r="5" />
+    <g transform={`translate(${x} ${y})`}>
+      <g className="tet-swing">
+        <path className="tet-string" d={`M0 0V${length}`} />
+        <g transform={`translate(-10 ${length})`}>
+          <rect className="tet-red" width="20" height="30" rx="2" />
+          <path className="tet-gold-line" d="M0 2L10 12L20 2" />
+          <circle className="tet-gold" cx="10" cy="13" r="3.4" />
         </g>
+      </g>
+    </g>
+  );
+}
+
+const branchFlowers: Spot[] = [
+  { x: 292, y: 30, scale: 0.8, turn: 10 },
+  { x: 258, y: 46, scale: 1.15, turn: -12 },
+  { x: 214, y: 14, scale: 0.85, turn: 20 },
+  { x: 222, y: 60, scale: 0.75, turn: 40 },
+  { x: 176, y: 66, scale: 1.1, turn: 5 },
+  { x: 134, y: 92, scale: 0.95, turn: 30 },
+  { x: 82, y: 80, scale: 0.7, turn: 15 },
+  { x: 199, y: 122, scale: 0.9, turn: 8 },
+  { x: 60, y: 128, scale: 0.75, turn: -8 },
+];
+const branchBuds = [[238, 28], [154, 76], [104, 110], [40, 134], [188, 154], [66, 74], [198, 6]];
+const branchLeaves = [[272, 40, 150], [240, 54, 200], [156, 78, 160], [116, 104, 200], [208, 100, 120], [84, 121, 170]];
+
+/** Flowering branch that grows out of a top-right corner, with lì xì envelopes hanging from it. */
+export function BlossomBranch({ flower, className = "" }: { flower: FlowerKind; className?: string }) {
+  return (
+    <TetOnly>
+      <svg className={`tet-branch tet-${flower} ${className}`} viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+        <HangingEnvelope x={150} y={80} length={46} />
+        <HangingEnvelope x={246} y={52} length={84} />
+        <g className="tet-wood">
+          <path strokeWidth="5" d="M322 14C290 22 270 44 232 54" />
+          <path strokeWidth="3.6" d="M232 54C200 62 166 62 134 90" />
+          <path strokeWidth="2.4" d="M134 90C108 112 80 126 38 134M262 42C250 22 226 16 196 6M226 56C222 84 206 100 188 156M134 90C112 78 90 76 64 74" />
+        </g>
+        {branchLeaves.map(([x, y, turn]) => (
+          <path key={x} className="tet-leaf" d="M0 0C4-5 11-5 15 0C11 4 4 4 0 0Z" transform={`translate(${x} ${y}) rotate(${turn})`} />
+        ))}
+        {branchBuds.map(([x, y]) => <circle key={x} className="tet-petal-shape" cx={x} cy={y} r="4" />)}
+        {branchFlowers.map((spot) => <Blossom key={spot.x} {...spot} />)}
       </svg>
     </TetOnly>
   );
 }
 
-/** Small square seal, used like a signature. */
-export function SealStamp() {
+/** A few blossoms for the corner of a card or the logo. */
+export function BlossomSprig({ flower, className = "" }: { flower: FlowerKind; className?: string }) {
   return (
     <TetOnly>
-      <span className="tet-seal" aria-hidden="true">Xuân</span>
+      <svg className={`tet-sprig tet-${flower} ${className}`} viewBox="0 0 80 60" aria-hidden="true" focusable="false">
+        <path className="tet-wood" strokeWidth="2.4" d="M4 50C18 30 40 20 76 16" />
+        <path className="tet-leaf" d="M0 0C4-5 11-5 15 0C11 4 4 4 0 0Z" transform="translate(50 20) rotate(40)" />
+        <circle className="tet-petal-shape" cx="75" cy="16" r="3.6" />
+        <circle className="tet-petal-shape" cx="6" cy="49" r="3.6" />
+        <Blossom x={24} y={29} scale={1.2} />
+        <Blossom x={51} y={19} scale={0.85} turn={25} />
+      </svg>
     </TetOnly>
   );
 }
 
-// Fixed values keep the fall sparse and even; negative delays start it already in progress.
-const particles = [
-  { left: 4, size: 14, duration: 26, delay: -3, petal: true },
-  { left: 12, size: 3, duration: 21, delay: -14, petal: false },
-  { left: 21, size: 4, duration: 24, delay: -8, petal: false },
-  { left: 30, size: 12, duration: 29, delay: -21, petal: true },
-  { left: 38, size: 3, duration: 19, delay: -5, petal: false },
-  { left: 47, size: 4, duration: 25, delay: -17, petal: false },
-  { left: 55, size: 15, duration: 31, delay: -11, petal: true },
-  { left: 63, size: 3, duration: 22, delay: -1, petal: false },
-  { left: 71, size: 4, duration: 27, delay: -19, petal: false },
-  { left: 79, size: 12, duration: 28, delay: -7, petal: true },
-  { left: 88, size: 3, duration: 20, delay: -12, petal: false },
-  { left: 95, size: 14, duration: 30, delay: -25, petal: true },
+export function LogoBlossom() {
+  return (
+    <TetOnly>
+      <svg className="tet-logo tet-apricot" viewBox="-17 -17 34 34" aria-hidden="true" focusable="false">
+        <Blossom x={0} y={0} />
+      </svg>
+    </TetOnly>
+  );
+}
+
+function Lantern({ className }: { className: string }) {
+  return (
+    <svg className={`tet-lantern ${className}`} viewBox="0 0 64 170" aria-hidden="true" focusable="false">
+      <path className="tet-string" d="M32 0V48" />
+      <ellipse className="tet-red" cx="32" cy="78" rx="29" ry="25" />
+      <path className="tet-gold-line" d="M32 53V103M32 53C12 60 12 96 32 103M32 53C52 60 52 96 32 103" />
+      <rect className="tet-gold" x="21" y="48" width="22" height="7" rx="1.5" />
+      <rect className="tet-gold" x="21" y="101" width="22" height="7" rx="1.5" />
+      <path className="tet-tassel" d="M26 108V142M32 108V152M38 108V142" />
+      <circle className="tet-gold" cx="32" cy="115" r="4" />
+    </svg>
+  );
+}
+
+export function Lanterns() {
+  return (
+    <TetOnly>
+      <div className="tet-lanterns" aria-hidden="true">
+        <Lantern className="tet-lantern--large" />
+        <Lantern className="tet-lantern--small" />
+      </div>
+    </TetOnly>
+  );
+}
+
+const rays = Array.from({ length: 14 }, (_, index) => (index * 360) / 14);
+const bursts = [
+  { left: 24, top: 24, size: 34, delay: 0, color: "#ffd15c" },
+  { left: 72, top: 20, size: 26, delay: 1.7, color: "#ff8f8f" },
+  { left: 48, top: 14, size: 30, delay: 3.6, color: "#ffc2d4" },
+  { left: 84, top: 40, size: 22, delay: 5.2, color: "#ffe9a8" },
 ];
+
+/** Slow fireworks for the night sky of the hero animation. */
+export function Fireworks() {
+  return (
+    <TetOnly>
+      <div className="tet-fireworks" aria-hidden="true">
+        {bursts.map(({ left, top, size, delay, color }) => (
+          <svg
+            key={left}
+            viewBox="-50 -50 100 100"
+            style={{ left: `${left}%`, top: `${top}%`, width: `${size}%`, color, animationDelay: `${delay}s` }}
+          >
+            {rays.map((angle) => (
+              <g key={angle} transform={`rotate(${angle})`}>
+                <path d="M0-16V-40" />
+                <circle cy="-45" r="1.6" />
+                <circle cy="-26" r="1.1" transform="rotate(12.9)" />
+              </g>
+            ))}
+          </svg>
+        ))}
+      </div>
+    </TetOnly>
+  );
+}
+
+// Spread by index rather than at random, so renders are stable. Negative delays start the fall in progress.
+const particles = Array.from({ length: 26 }, (_, index) => ({
+  kind: (["apricot", "peach", "dust"] as const)[index % 3],
+  left: (index * 37) % 100,
+  size: index % 3 === 2 ? 4 : 13 + (index % 4) * 2,
+  duration: 15 + (index % 7) * 2,
+  delay: -((index * 5) % 27),
+}));
 
 function FallingPetals() {
   return (
     <div className="tet-fall" aria-hidden="true">
-      {particles.map(({ left, size, duration, delay, petal }) => (
+      {particles.map(({ kind, left, size, duration, delay }) => (
         <span
           key={left}
-          className={petal ? "tet-petal" : "tet-dust"}
+          className={`tet-${kind}`}
           style={{
             left: `${left}%`,
             width: size,
@@ -103,29 +192,26 @@ function FallingPetals() {
             animationDelay: `${delay}s`,
           } satisfies CSSProperties}
         >
-          {petal && <svg viewBox="-9 -16 18 17"><path d={petalPath} /></svg>}
+          {kind !== "dust" && <svg viewBox="-9 -17 18 19"><path className="tet-petal-shape" d={petalPath} /></svg>}
         </span>
       ))}
     </div>
   );
 }
 
-/** Page-level Tết layer: fonts, falling petals and their switch. Render it only for the Tết theme. */
+/** Falling petals and the button that stops all Tết motion. Render it only for the Tết theme. */
 export default function TetDecorations() {
-  const [falling, toggleFalling] = useStoredToggle("portfolio-petals");
+  const [moving, toggleMoving] = useStoredToggle("portfolio-petals");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+  if (reducedMotion) return null;
 
   return (
     <>
-      <link rel="stylesheet" href={fontsUrl} />
-      {!reducedMotion && (
-        <>
-          {falling && <FallingPetals />}
-          <EffectToggle label="Petal effect" pressed={falling} onToggle={toggleFalling}>
-            <Flower size={19} aria-hidden="true" />
-          </EffectToggle>
-        </>
-      )}
+      {moving && <FallingPetals />}
+      <EffectToggle label="Lunar New Year effects" pressed={moving} onToggle={toggleMoving}>
+        <Flower size={19} aria-hidden="true" />
+      </EffectToggle>
     </>
   );
 }
