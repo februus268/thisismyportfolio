@@ -1,4 +1,5 @@
 import { Suspense, use, type ComponentType } from "react";
+import type { RobotOutfit } from "./robot";
 
 /** The places on the page that a seasonal theme can decorate. Every one is optional. */
 export type SeasonalTheme = {
@@ -8,6 +9,8 @@ export type SeasonalTheme = {
   Card?: ComponentType<{ index: number }>;
   Contact?: ComponentType;
   Page?: ComponentType;
+  /** Drawn on the intro canvas, so it is not a component. */
+  robot?: RobotOutfit;
 };
 
 // Each folder in src/themes is a theme named after its data-theme value. Vite gives each one its own
@@ -16,11 +19,11 @@ const themes = import.meta.glob<{ default: SeasonalTheme }>("../themes/*/index.t
 const load = themes[`../themes/${document.documentElement.dataset.theme}/index.tsx`];
 
 // Decorations are optional: a day without a theme, or a failed download, leaves the plain page.
-const activeTheme: Promise<SeasonalTheme> = load
+export const activeTheme: Promise<SeasonalTheme> = load
   ? load().then((module) => module.default).catch(() => ({}))
   : Promise.resolve({});
 
-type Props = { slot: Exclude<keyof SeasonalTheme, "Card"> } | { slot: "Card"; index: number };
+type Props = { slot: Exclude<keyof SeasonalTheme, "Card" | "robot"> } | { slot: "Card"; index: number };
 
 function Slot(props: Props) {
   const theme = use(activeTheme);
