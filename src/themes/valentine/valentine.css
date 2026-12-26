@@ -1,0 +1,11 @@
+[data-theme="valentine"] { --effect: light-dark(#c92a55, #ff8fab); }
+.val-red { fill: #d92f55; }
+.val-rose { fill: #f0668f; }
+.val-pink { fill: #ffa9c0; }
+.val-shine { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; opacity: .6; }
+.val-paper { fill: light-dark(#fffaf5, #ffeef0); stroke: #e3a1ad; stroke-width: 1.4; stroke-linejoin: round; }
+.val-flap { fill: #ffdbe3; stroke: #e3a1ad; stroke-width: 1.4; stroke-linejoin: round; }
+.val-arrow { fill: none; stroke: light-dark(#a5782a, #e9bd68); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.val-stem { fill: none; stroke: #4f9159; stroke-width: 2.4; stroke-linecap: round; }
+.val-leaf { fill: #5fa869; }
+.val-swirl { fill: none; stroke: #a81c3f; stroke-width: 1.4; stroke-linecap: round; }
