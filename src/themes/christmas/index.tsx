@@ -4,6 +4,7 @@ import { useColorMode } from "../../hooks/useColorMode";
 import type { SeasonalTheme } from "../../seasonal/Decoration";
 import Effects from "../../seasonal/Effects";
 import SantaHat from "./SantaHat";
+import { robot } from "./robot";
 import "./christmas.css";
 
 // Constant references keep the canvas from being reconfigured on every render.
@@ -27,6 +28,7 @@ function Snow() {
 }
 
 export default {
+  robot,
   Logo: () => <SantaHat className="santa-hat" />,
   Page: () => (
     <Effects label="Snow effect" icon={<Snowflake size={19} aria-hidden="true" />}>

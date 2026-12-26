@@ -1,3 +1,5 @@
+import type { RobotOutfit } from "../seasonal/robot";
+
 export const sceneWidth = 560;
 export const sceneHeight = 432;
 export const stillTime = 5.8;
@@ -202,7 +204,7 @@ const robotX: Keyframe[] = [[0, 328], [2.62, 328], [3.9, 290], [5.1, 290], [6.5,
 const robotLift: Keyframe[] = [[0, 0], [5.15, 0], [6.48, 93], [6.7, 96], [7.46, 0]];
 const reachFrames: Keyframe[] = [[0, 0], [3.6, 0], [4.48, 1], [6.52, 1], [7.5, 0]];
 
-function drawRover(g: Brush, time: number) {
+function drawRover(g: Brush, time: number, outfit?: RobotOutfit) {
   // The return to the starting mark is hidden in the rover's little victory step.
   const x = sample(time, robotX) - 10 * ease(progress(time, 8.85, 10.25));
   const lift = sample(time, robotLift);
@@ -218,6 +220,9 @@ function drawRover(g: Brush, time: number) {
   g.translate(x, ground - lift);
   g.rotate(-.095 * reach + .035 * wave);
   g.lineCap = "round";
+  const antenna = Math.sin(time / cycle * Math.PI * 10) * 2 + stride * .65;
+  const motion = { time, sway: antenna };
+  outfit?.behind?.(g, motion);
   for (const side of [-1, 1]) {
     const leg = side * 18;
     const foot = leg + stride * side + lift * side * .09;
@@ -268,9 +273,21 @@ function drawRover(g: Brush, time: number) {
     g.lineWidth = 1.8;
     g.stroke();
   }
-  const antenna = Math.sin(time / cycle * Math.PI * 10) * 2 + stride * .65;
-  line(g, "#91a8b0", 3.5, [9, -114, 15 + antenna, -131]);
-  ellipse(g, 15 + antenna, -132, 5.5, 5.5, amber);
+  if (!outfit?.hidesAntenna) {
+    line(g, "#91a8b0", 3.5, [9, -114, 15 + antenna, -131]);
+    ellipse(g, 15 + antenna, -132, 5.5, 5.5, amber);
+  }
+  if (outfit) {
+    outfit.wear(g, motion);
+    if (outfit.hold) {
+      g.save();
+      g.translate(waveX, waveY);
+      g.rotate(.42 - .2 * wave);
+      outfit.hold(g, motion);
+      g.restore();
+      ellipse(g, waveX, waveY, 7, 8, amber);
+    }
+  }
   g.restore();
 }
 
@@ -280,7 +297,7 @@ export function createMoonScene(canvas: HTMLCanvasElement) {
   const background = plate.getContext("2d");
   if (!g || !background) return;
 
-  return (elapsed: number) => {
+  return (elapsed: number, outfit?: RobotOutfit) => {
     const time = elapsed % cycle;
     if (plate.width !== canvas.width || plate.height !== canvas.height) {
       plate.width = canvas.width;
@@ -308,7 +325,7 @@ export function createMoonScene(canvas: HTMLCanvasElement) {
       g.lineCap = "round";
       line(g, tail, 2.5 * trail, [starPosX, starPosY, tailX, tailY]);
     }
-    drawRover(g, time);
+    drawRover(g, time, outfit);
     if (starVisible) {
       const size = 12.5 * (1 - .94 * ease(progress(time, 6.55, 7.35)));
       drawStar(g, starPosX, starPosY, size, time * .85);
