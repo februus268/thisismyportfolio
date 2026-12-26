@@ -26,120 +26,92 @@
   pointer-events: none;
 }
 
-/* ---------- Tết Minimalist: colours and type ---------- */
+/* ---------- Lunar New Year: decorations only; page colors and fonts stay the same ---------- */
 [data-theme="tet-minimalist"] {
-  /* Source palette */
-  --tet-cream: #faf6f0;
-  --tet-lacquer: #5c1616;
-  --tet-ink: #1f1c18;
-  --tet-paper: #f5efe6;
-  --tet-gold: #c5a059;
-  --tet-gold-bright: #d4af37;
-  --tet-hairline: rgb(197 160 89 / .3);
+  --effect: light-dark(#c0322b, #ffc94d);
+  --tet-red: #cf2e2e;
+  --tet-gold: #f2b632;
+
+  .hero, .contact-section { position: relative; }
+  .hero-inner, .contact-inner { position: relative; z-index: 1; }
 }
-/*
- * Lacquer surfaces reuse the same tokens with a dark color-scheme. The tokens must be declared again on
- * those elements, because the build compiles light-dark() to variables that resolve where they are declared.
- */
-[data-theme="tet-minimalist"] :is(.contact-section, .project-card:first-child) { color-scheme: dark; }
-:root[data-theme="tet-minimalist"],
-[data-theme="tet-minimalist"] :is(.contact-section, .project-card:first-child) {
-  /* Champagne gold is too pale for text on cream, so light mode uses a darker gold there. */
-  --tet-gold-text: light-dark(#80601f, #e2c27c);
-  --bg: light-dark(var(--tet-cream), var(--tet-lacquer));
-  --card: light-dark(#fffdf9, #6b1e1c);
-  --panel: light-dark(#f5eee4, #521313);
-  --ink: light-dark(var(--tet-ink), var(--tet-paper));
-  --muted: light-dark(#665e53, #dcc8b6);
-  --line: var(--tet-hairline);
-  --line-strong: light-dark(#a1803f, var(--tet-gold));
-  --accent: light-dark(#8a2020, #e2c27c);
-  --action: light-dark(var(--tet-lacquer), var(--tet-gold-bright));
-  --action-ink: light-dark(var(--tet-paper), var(--tet-ink));
-  --effect: var(--tet-gold-text);
-  --radius: 2px;
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-text: "Plus Jakarta Sans", system-ui, sans-serif;
-  --display-weight: 500;
-  --display-tracking: -.015em;
+.tet-apricot { --petal: #ffd043; --petal-edge: #dd9a12; --petal-heart: #c8501c; }
+.tet-peach { --petal: #ffb0c6; --petal-edge: #e0688f; --petal-heart: #b52a5b; }
+.tet-petal-shape { fill: var(--petal); stroke: var(--petal-edge); stroke-width: .8; }
+.tet-stamen { fill: var(--petal-heart); stroke: var(--petal-heart); stroke-width: .7; }
+.tet-stamen circle, .tet-flower-heart { fill: var(--petal-heart); stroke: none; }
+.tet-wood { fill: none; stroke: light-dark(#7b5943, #a98368); stroke-linecap: round; }
+.tet-leaf { fill: light-dark(#7fa650, #8fb765); }
+.tet-red { fill: var(--tet-red); }
+.tet-gold { fill: var(--tet-gold); }
+.tet-gold-line { fill: none; stroke: var(--tet-gold); stroke-width: 1.2; }
+.tet-string { fill: none; stroke: light-dark(#a5782a, #e0b055); stroke-width: 1.2; }
+.tet-tassel { fill: none; stroke: var(--tet-red); stroke-width: 2.4; stroke-linecap: round; }
+
+.tet-branch { position: absolute; z-index: 2; top: var(--header-height); right: 0; width: clamp(200px, 27vw, 400px); pointer-events: none; }
+.tet-branch--contact { top: 0; }
+.tet-sprig { position: absolute; z-index: 1; top: -26px; left: -20px; width: 88px; pointer-events: none; }
+.project-card:nth-child(even) .tet-sprig { right: -20px; left: auto; transform: scaleX(-1); }
+.tet-logo { position: absolute; top: -10px; right: -10px; width: 24px; pointer-events: none; }
+
+.tet-lanterns {
+  position: absolute;
+  top: var(--header-height);
+  left: var(--gutter);
+  display: flex;
+  align-items: start;
+  gap: 14px;
+  pointer-events: none;
 }
+.tet-lantern { width: auto; transform-origin: top; }
+.tet-lantern--large { height: clamp(90px, 18vh, 190px); }
+.tet-lantern--small { height: clamp(66px, 13vh, 136px); }
 
-/* ---------- Tết Minimalist: components ---------- */
-[data-theme="tet-minimalist"] {
-  .contact-section, .project-card { background: var(--bg); color: var(--ink); }
-
-  h1, h2:not(.eyebrow), h3, .contact-inner .mo-wh__text {
-    font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -.015em;
-    line-height: 1.12;
-  }
-  .hero h1 { line-height: 1.06; }
-  .hero-role { font-weight: 500; letter-spacing: 0; }
-  .eyebrow {
-    font-family: var(--font-text);
-    font-size: .74rem;
-    letter-spacing: .12em;
-    color: var(--tet-gold-text);
-  }
-  .tag-list li { font-family: var(--font-text); border-radius: 1px; background: transparent; }
-  .btn { border-radius: 2px; font-weight: 550; }
-  .project-link { font-weight: 600; }
-  .lucide { stroke-width: 1.25px; }
-
-  .hero { background: var(--bg); position: relative; }
-  .hero-name > span { width: 24px; height: 1px; border-radius: 0; background: var(--tet-gold); }
-  .moon-rover { overflow: visible; border-color: var(--tet-gold); outline: 1px solid var(--tet-hairline); outline-offset: 8px; }
-  .section { padding-block: clamp(76px, 14vh, 168px); }
-  .projects-section .section-heading { position: relative; }
-  .contact-section { position: relative; }
-
-  .project-list { gap: clamp(40px, 8vh, 88px); }
-  .project-card { padding: clamp(20px, 3.4vw, 48px); border: 1px solid var(--line); }
-
-  /* Motifs */
-  .tet-branch, .tet-envelopes, .tet-petal svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .tet-branch, .tet-envelopes { position: absolute; color: light-dark(#b08a42, var(--tet-gold)); pointer-events: none; }
-  .tet-branch { top: var(--header-height); right: 0; width: clamp(190px, 25vw, 360px); }
-  .tet-branch--contact { top: 0; opacity: .75; }
-  .tet-envelopes { right: 0; bottom: 0; width: clamp(54px, 6vw, 80px); }
-  .tet-envelopes-front { fill: light-dark(var(--tet-lacquer), #7a2422); stroke: var(--tet-gold); }
-  .tet-seal {
-    display: inline-grid;
-    place-items: center;
-    width: 47px;
-    height: 47px;
-    margin-left: 8px;
-    border: 1px solid #f5efe6;
-    outline: 1px solid #8a2020;
-    background: #8a2020;
-    color: #f5efe6;
-    font: 500 .84rem/1 var(--font-display);
-    transform: rotate(-3deg);
-  }
-
-  @media (max-width: 760px) {
-    .tet-envelopes { display: none; }
-  }
-}
-
-/* ---------- Tết Minimalist: falling petals and gold dust ---------- */
+.tet-fireworks { position: absolute; inset: 0; pointer-events: none; }
+.tet-fireworks svg { position: absolute; translate: -50% -50%; opacity: 0; fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linecap: round; }
 .tet-fall { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; contain: strict; }
-.tet-fall span { position: absolute; top: -24px; animation: tet-fall linear infinite; }
-.tet-dust { border-radius: 50%; background: var(--tet-gold); opacity: .55; }
-.tet-petal { color: var(--tet-gold); opacity: .75; }
-.tet-petal svg { display: block; width: 100%; height: 100%; }
+.tet-fall span { position: absolute; top: -28px; opacity: .85; }
+.tet-fall svg { display: block; width: 100%; height: 100%; }
+.tet-dust { border-radius: 50%; background: var(--tet-gold); }
+
+@media (max-width: 1040px) {
+  .project-card:nth-child(even) .tet-sprig { right: -14px; }
+  .tet-sprig { left: -14px; width: 70px; top: -20px; }
+}
+@media (max-width: 760px) {
+  /* Clear space above the name for the lanterns and the branch, which sit behind the text here. */
+  [data-theme="tet-minimalist"] .hero { padding-top: calc(var(--header-height) + 118px); }
+  .tet-branch { z-index: 0; }
+  .tet-lantern--large { height: 104px; }
+  .tet-lantern--small { height: 76px; }
+  .tet-fall span:nth-child(5n), .tet-fall span:nth-child(5n + 1) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tet-fall span { animation: tet-fall linear infinite; }
+  .tet-lantern, .tet-swing { animation: tet-swing 4.6s ease-in-out infinite alternate; }
+  .tet-lantern--small { animation-duration: 3.8s; animation-delay: -2s; }
+  .tet-branch g:nth-of-type(2) > .tet-swing { animation-delay: -1.7s; }
+  .tet-fireworks svg { animation: tet-burst 7s ease-out infinite; }
+}
+/* The effects button stops everything that moves, not only the petals. */
+html:has(.effect-toggle[aria-pressed="false"]) :is(.tet-lantern, .tet-swing, .tet-fireworks svg) { animation: none; }
+
 @keyframes tet-fall {
-  25% { transform: translate3d(22px, 27vh, 0) rotate(70deg); }
-  50% { transform: translate3d(-10px, 54vh, 0) rotate(150deg); }
-  75% { transform: translate3d(26px, 81vh, 0) rotate(230deg); }
-  to { transform: translate3d(0, calc(100vh + 48px), 0) rotate(320deg); }
+  25% { transform: translate3d(34px, 27vh, 0) rotate(80deg); }
+  50% { transform: translate3d(-16px, 54vh, 0) rotate(170deg); }
+  75% { transform: translate3d(38px, 81vh, 0) rotate(250deg); }
+  to { transform: translate3d(0, calc(100vh + 56px), 0) rotate(340deg); }
+}
+@keyframes tet-swing {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+@keyframes tet-burst {
+  0% { transform: scale(.05); opacity: 0; }
+  5% { opacity: 1; }
+  18% { transform: scale(1); opacity: .9; }
+  32%, to { transform: scale(1.12) translateY(3%); opacity: 0; }
 }
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
