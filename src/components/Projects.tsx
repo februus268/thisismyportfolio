@@ -3,6 +3,7 @@ import capcutPreview from "../assets/capcut-template-agent-preview.png";
 import eduRoomPreview from "../assets/eduroom-macos-preview.jpg";
 import award from "../assets/vietgoo-award.webp";
 import utelityPreview from "../assets/utelity-macos-preview.jpg";
+import { RedEnvelopes } from "./TetDecorations";
 
 const projects = [
   {
@@ -101,6 +102,7 @@ export default function Projects() {
         <div className="section-heading" data-reveal>
           <h2 id="projects-title">Selected projects</h2>
           <p>Tools and prototypes I’ve built to solve problems and try out ideas.</p>
+          <RedEnvelopes />
         </div>
         <div className="project-list">
           {projects.map(({ id, name, date, dateLabel, description, detail, technologies, image, url, linkLabel, demo }) => (

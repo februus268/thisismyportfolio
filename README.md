@@ -15,7 +15,7 @@ I'm Quyen, also known as **Februus.268**. This portfolio brings together my proj
 
 ## About the site
 
-The portfolio is built with React, TypeScript and Vite. The theme follows your device by default, and the navigation remembers your choice of light or dark. The homepage’s Canvas 2D short plays automatically, can be paused and displays a still frame when your device requests reduced motion.
+The portfolio is built with React, TypeScript and Vite. Light and dark follow your device by default. The navigation can switch both the color mode and the site theme (Default, Christmas or Tết Minimalist), and it remembers your choices. The homepage’s Canvas 2D short plays automatically, can be paused and displays a still frame when your device requests reduced motion.
 
 ## Run locally
 

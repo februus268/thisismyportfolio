@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import Footer from "./Footer";
+import { BlossomBranch } from "./TetDecorations";
 
 export default function Contact() {
   return (
@@ -21,6 +22,7 @@ export default function Contact() {
           </a>
         </div>
       </div>
+      <BlossomBranch className="tet-branch--contact" />
       <Footer />
     </footer>
   );
