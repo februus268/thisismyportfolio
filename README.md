@@ -1,48 +1,47 @@
 # Ngô Võ Công Quyến · Portfolio
 
-I'm Quyen, also known as **Februus.268**. This portfolio brings together my projects, education and experience as I build a foundation in software development, infrastructure and applied AI.
+Hi, I'm Quyen, also known as **Februus.268**. I'm an IT student in Ho Chi Minh City, Vietnam, building a foundation in software development, cloud infrastructure and applied AI.
 
-[Visit the live portfolio](https://portfolio.congquyennv123.workers.dev/)
+**[Visit the live portfolio →](https://portfolio.congquyennv123.workers.dev/)**
 
-![Portfolio homepage with Quyen’s introduction and an animated robot holding a star](public/share.jpg)
+[![Portfolio homepage with Quyen’s introduction and a little robot holding a star on the moon](public/share.jpg)](https://portfolio.congquyennv123.workers.dev/)
 
 ## Selected projects
 
-- **CapCut Template Agent** uses Python, LangGraph and Librosa to turn music into beat-synced, editable CapCut drafts. Creators can review and export their edits in a Streamlit studio. [CapCut Template Agent](https://github.com/februus268/capcut-template-agent)
-- **Utelity** helps HCMUTE students find campus events and track registration deadlines. The Chrome and Edge extension uses JavaScript, HTML/CSS and Manifest V3. Its background service worker reads the Youth HCMUTE API directly and caches the event list in browser storage. [Utelity releases](https://github.com/februus268/Utelity-Releases/releases/latest)
-- **VietGoo** is an AI travel companion for exploring Vietnamese landmarks and local culture. I used the Gemini API to generate historical stories and audio tours. The project placed in the national Top 500 of AI Riser Vietnam 2026. [Try VietGoo](https://vietgoo.ai.studio/)
-- **EduRoom** uses Django and SQLite to manage classroom bookings, teaching schedules and room usage reports for Vietnamese high schools. [EduRoom](https://github.com/februus268/EduRoom)
+### [CapCut Template Agent](https://github.com/februus268/capcut-template-agent)
 
-## About the site
+A multi-agent tool that turns music into beat-synced, editable CapCut templates. LangGraph coordinates beat analysis, edit planning and rendering, and creators approve the music excerpt, preview the cut and export an editable draft in a Streamlit studio.
 
-The portfolio is built with React, TypeScript and Vite. Light and dark follow your device by default. The navigation can switch the color mode, and it remembers your choice. The homepage’s Canvas 2D short plays automatically, can be paused and displays a still frame when your device requests reduced motion.
+`Python` `LangGraph` `Streamlit` `Librosa` `MoviePy`
 
-Seasonal themes switch on by date every year, using the rules in the inline script in [`index.html`](index.html). Each theme is a folder in [`src/themes/`](src/themes/) that adds decorations to named places on the page and dresses the robot in the intro scene (`robot.ts`), and visitors download only the one in season.
+### [Utelity](https://microsoftedge.microsoft.com/addons/detail/utelity/kbpfnpdcihphplocnipmjlbbdpcfeddj)
 
-## Run locally
+A bilingual browser extension that helps HCMUTE students find campus events, check registration deadlines and open official sign-up links. It keeps the last successful update, so events stay visible when the university's API is unavailable. Available on Microsoft Edge Add-ons, with releases in the [GitHub repository](https://github.com/februus268/Utelity-Releases).
 
-Use Node.js 22.12 or later with npm.
+`JavaScript` `HTML/CSS` `Manifest V3`
 
-```bash
-git clone https://github.com/februus268/thisismyportfolio.git
-cd thisismyportfolio
-npm ci
-npm run dev
-```
+### [VietGoo](https://vietgoo.ai.studio/)
 
-Open the localhost URL printed by Vite. To build and preview the production site, run the following commands.
+An AI travel companion for discovering Vietnamese landmarks and local culture, with generated historical stories and audio tours. **Top 500 nationwide in AI Riser Vietnam 2026.**
 
-```bash
-npm run build
-npm run preview
-```
+`TypeScript` `Gemini API`
 
-The build runs TypeScript checks and writes the static site to `dist/`.
+### [EduRoom](https://github.com/februus268/EduRoom)
 
-## Update and deploy
+A classroom scheduling and room-booking web app for Vietnamese high schools. Teachers book rooms by teaching period, while academic staff approve requests, track room use and export reports.
 
-- Edit projects, experience and technical skills in [`src/components/`](src/components/).
-- Edit the homepage animation in [`moonRoverScene.ts`](src/components/moonRoverScene.ts).
-- Edit the standalone Utelity pipeline demo in [`public/utelity_animation.html`](public/utelity_animation.html).
+`Python` `Django` `SQLite`
 
-Cloudflare Workers Builds deploys the site from GitHub’s `main` branch. The build command and static asset directory are defined in [`wrangler.jsonc`](wrangler.jsonc).
+## Behind the site
+
+Built with React, TypeScript and Vite, and hosted on Cloudflare Workers.
+
+- **An animated short.** The robot that catches a falling star is drawn in code with Canvas 2D, without video or image files.
+- **It dresses for the season.** Seven themes, from Lunar New Year to Halloween, switch on by date every year. Each one decorates the page and gives the robot its own outfit. Lunar holidays follow the lunar calendar, and visitors download only the theme in season.
+- **Comfortable to view.** Light and dark modes follow the visitor's device, and the animations respect its reduced-motion setting.
+
+## Get in touch
+
+I'm open to software engineering internships and conversations about new projects.
+
+[Email](mailto:nvcongquyen.work@gmail.com) · [LinkedIn](https://www.linkedin.com/in/februus268/) · [GitHub](https://github.com/februus268)
