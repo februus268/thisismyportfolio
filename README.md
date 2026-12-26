@@ -14,9 +14,9 @@ A multi-agent tool that turns music into beat-synced, editable CapCut templates.
 
 `Python` `LangGraph` `Streamlit` `Librosa` `MoviePy`
 
-### [Utelity](https://github.com/februus268/Utelity-Releases/releases/latest)
+### [Utelity](https://microsoftedge.microsoft.com/addons/detail/utelity/kbpfnpdcihphplocnipmjlbbdpcfeddj)
 
-A bilingual browser extension that helps HCMUTE students find campus events, check registration deadlines and open official sign-up links. It keeps the last successful update, so events stay visible when the university's API is unavailable.
+A bilingual browser extension that helps HCMUTE students find campus events, check registration deadlines and open official sign-up links. It keeps the last successful update, so events stay visible when the university's API is unavailable. Available on Microsoft Edge Add-ons, with releases in the [GitHub repository](https://github.com/februus268/Utelity-Releases).
 
 `JavaScript` `HTML/CSS` `Manifest V3`
 
