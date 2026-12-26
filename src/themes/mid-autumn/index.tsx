@@ -2,6 +2,7 @@ import { MoonStar } from "lucide-react";
 import type { SeasonalTheme } from "../../seasonal/Decoration";
 import Effects from "../../seasonal/Effects";
 import { CardMark, Corner, Hanging, LogoBadge, Particles, Sky, Star } from "../../seasonal/parts";
+import { robot } from "./robot";
 import "./mid-autumn.css";
 
 /** The traditional five-pointed star lantern inside a ring. */
@@ -111,6 +112,7 @@ const skyLanterns = [
 ];
 
 export default {
+  robot,
   Logo: () => <LogoBadge><StarLantern scale={0.5} /></LogoBadge>,
   Hero: () => (
     <>
