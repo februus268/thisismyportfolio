@@ -2,6 +2,7 @@ import { Star as StarIcon } from "lucide-react";
 import type { SeasonalTheme } from "../../seasonal/Decoration";
 import Effects from "../../seasonal/Effects";
 import { CardMark, Corner, Fireworks, Hanging, LogoBadge, Particles, Sky, Star } from "../../seasonal/parts";
+import { robot } from "./robot";
 import "./national-day.css";
 
 /** The flag at its official 2:3 ratio, with the star's radius a fifth of the width. */
@@ -85,6 +86,7 @@ const balloon = (color: "red" | "gold") => (
 );
 
 export default {
+  robot,
   Logo: () => (
     <LogoBadge>
       <circle className="nat-red" r="15" />
