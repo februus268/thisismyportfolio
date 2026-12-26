@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "../hooks/useTheme";
 import SantaHat from "./SantaHat";
+import { LogoBlossom } from "./TetDecorations";
+import ThemeSwitcher from "./ThemeSwitcher";
 
 const sections = [
   ["#about", "About"],
@@ -16,51 +19,21 @@ const choices = [
   { value: "dark", label: "Dark", Icon: Moon },
 ] as const;
 
-type Theme = (typeof choices)[number]["value"];
-const themeKey = "portfolio-theme";
-
-function readTheme(value: string | null | undefined): Theme {
-  return value === "light" || value === "dark" ? value : "system";
-}
-
-function ThemePicker() {
-  const [theme, setTheme] = useState(() => readTheme(document.documentElement.dataset.theme));
-
-  useEffect(() => {
-    const sync = (event: StorageEvent) => {
-      if (event.key === themeKey || event.key === null) setTheme(readTheme(event.newValue));
-    };
-    window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
-  }, []);
-
-  useEffect(() => {
-    if (theme === "system") delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
-  function selectTheme(value: Theme) {
-    setTheme(value);
-    try {
-      if (value === "system") localStorage.removeItem(themeKey);
-      else localStorage.setItem(themeKey, value);
-    } catch {
-      // The current tab still works when browser storage is unavailable.
-    }
-  }
+function ColorModePicker() {
+  const { mode, setMode } = useTheme();
 
   return (
     <fieldset className="theme-picker">
-      <legend className="sr-only">Color theme</legend>
+      <legend className="sr-only">Color mode</legend>
       {choices.map(({ value, label, Icon }) => (
         <label key={value} title={label}>
           <input
             type="radio"
             aria-label={label}
-            name="portfolio-theme"
+            name="color-mode"
             value={value}
-            checked={theme === value}
-            onChange={() => selectTheme(value)}
+            checked={mode === value}
+            onChange={() => setMode(value)}
           />
           <span><Icon size={16} aria-hidden="true" /><span className="sr-only">{label}</span></span>
         </label>
@@ -70,6 +43,7 @@ function ThemePicker() {
 }
 
 export default function Navbar() {
+  const { theme } = useTheme();
   const dialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -92,7 +66,7 @@ export default function Navbar() {
     <header className="site-header nav-centre">
       <div className="wrap nav-inner">
         <a href="#home" className="brand" aria-label="Februus.268, home">
-          <span className="brand-mark" aria-hidden="true">f<span>.</span><SantaHat className="santa-hat" /></span>
+          <span className="brand-mark" aria-hidden="true">f<span>.</span>{theme === "christmas" && <SantaHat className="santa-hat" />}<LogoBlossom /></span>
           <span className="brand-name" aria-hidden="true">Februus.268</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -101,7 +75,8 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="nav-tools">
-          <ThemePicker />
+          <ThemeSwitcher className="theme-switcher--bar" />
+          <ColorModePicker />
           <button
             className="menu-toggle icon-button"
             type="button"
@@ -139,6 +114,7 @@ export default function Navbar() {
               <a href={href} key={href} onClick={() => dialog.current?.close()}>{label}</a>
             ))}
           </nav>
+          <ThemeSwitcher className="theme-switcher--menu" />
         </div>
       </dialog>
     </header>
