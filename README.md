@@ -2,7 +2,9 @@
 
 <img src="docs/readme/title.svg" width="100%" alt="Ngo Vo Cong Quyen | Portfolio">
 
+<p align="center">
 I'm Quyen, an IT student in Ho Chi Minh City building a foundation in software development, cloud infrastructure and applied AI. My portfolio brings together my projects, experience and skills, along with a little robot that dresses up for every season.
+</p>
 
 <a href="https://portfolio.congquyennv123.workers.dev/"><img src="docs/readme/visit.svg" width="380" alt="Visit the live portfolio"></a>
 
