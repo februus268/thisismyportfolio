@@ -109,7 +109,7 @@ export default function Projects() {
               <div className="project-copy">
                 <p className="eyebrow"><time dateTime={date}>{dateLabel}</time></p>
                 <h3>{name}</h3>
-                <p>{description}</p>
+                <p className="project-lead">{description}</p>
                 <p>{detail}</p>
                 <ul className="tag-list" aria-label={`${name} technologies`}>
                   {technologies.map((technology) => <li key={technology}>{technology}</li>)}
