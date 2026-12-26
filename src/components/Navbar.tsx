@@ -3,7 +3,6 @@ import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import SantaHat from "./SantaHat";
 import { LogoBlossom } from "./TetDecorations";
-import ThemeSwitcher from "./ThemeSwitcher";
 
 const sections = [
   ["#about", "About"],
@@ -75,7 +74,6 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="nav-tools">
-          <ThemeSwitcher className="theme-switcher--bar" />
           <ColorModePicker />
           <button
             className="menu-toggle icon-button"
@@ -114,7 +112,6 @@ export default function Navbar() {
               <a href={href} key={href} onClick={() => dialog.current?.close()}>{label}</a>
             ))}
           </nav>
-          <ThemeSwitcher className="theme-switcher--menu" />
         </div>
       </dialog>
     </header>
