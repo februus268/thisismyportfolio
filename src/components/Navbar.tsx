@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import SantaHat from "./SantaHat";
 
 const sections = [
   ["#about", "About"],
@@ -91,7 +92,7 @@ export default function Navbar() {
     <header className="site-header nav-centre">
       <div className="wrap nav-inner">
         <a href="#home" className="brand" aria-label="Februus.268, home">
-          <span className="brand-mark" aria-hidden="true">f<span>.</span></span>
+          <span className="brand-mark" aria-hidden="true">f<span>.</span><SantaHat className="santa-hat" /></span>
           <span className="brand-name" aria-hidden="true">Februus.268</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
