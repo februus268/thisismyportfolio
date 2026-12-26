@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import ChristmasTheme from "./components/ChristmasTheme";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -31,6 +32,7 @@ export default function App() {
         <Skills />
       </main>
       <Contact />
+      <ChristmasTheme />
     </>
   );
 }
