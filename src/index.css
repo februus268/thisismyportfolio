@@ -324,7 +324,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 .project-card:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .project-card:nth-child(even) .project-media { order: 1; }
 .project-media {
-  overflow: hidden;
+  position: relative;
   width: 100%;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -332,7 +332,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 .project-media--preview { background: #e5eefc; cursor: zoom-in; }
 #capcut-template-agent .project-media--preview { background: #141318; }
 #eduroom .project-media--preview { background: #e5e9fc; }
-.project-media img { width: 100%; height: auto; }
+.project-media img { width: 100%; height: auto; border-radius: calc(var(--radius) - 1px); }
 .project-copy { min-width: 0; }
 .project-copy h3 {
   margin-block: 8px 16px;
@@ -442,6 +442,50 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 .footer-inner a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 
 .contact-note { margin-top: 22px; max-width: 45ch; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.2rem); }
+
+/* Christmas theme */
+.santa-hat {
+  position: absolute;
+  top: -15px;
+  left: -11px;
+  width: 32px;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+.project-media::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -8px 3px auto;
+  height: 24px;
+  border-radius: 12px 12px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='24' viewBox='0 0 220 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H220V12C206 12 204 18 190 18S172 11 156 11 138 22 120 22 102 13 86 13 70 17 56 17 38 10 26 10 12 12 0 12Z' fill='%23fff'/%3E%3Cpath d='M0 12C12 12 14 10 26 10S42 17 56 17 70 13 86 13 102 22 120 22 140 11 156 11 176 18 190 18 206 12 220 12' fill='none' stroke='%23cfdbe8' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 220px 100% round no-repeat;
+  filter: drop-shadow(0 1px 2px rgb(40 60 85 / .28));
+  pointer-events: none;
+}
+.snow-toggle {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 51;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--muted);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.snow-toggle:hover { border-color: var(--line-strong); color: var(--ink); }
+.snow-toggle[aria-pressed="true"] { color: light-dark(#2f6596, #a9d3f5); }
+@media print { .snow-toggle { display: none; } }
+/* Keep the footer clear of the button where the page gutter is too narrow for it. */
+@media (max-width: 1240px) {
+  body:has(.snow-toggle) .footer-bar { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal].reveal-in:not(:focus-within) {
