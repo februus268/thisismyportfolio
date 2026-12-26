@@ -2,6 +2,7 @@ import { Heart as HeartIcon } from "lucide-react";
 import type { SeasonalTheme } from "../../seasonal/Decoration";
 import Effects from "../../seasonal/Effects";
 import { CardMark, Corner, Hanging, LogoBadge, Particles, Sky } from "../../seasonal/parts";
+import { robot } from "./robot";
 import "./valentine.css";
 
 type Color = "red" | "rose" | "pink";
@@ -86,6 +87,7 @@ const skyHearts = [
 ];
 
 export default {
+  robot,
   Logo: () => <LogoBadge><Heart scale={1.35} turn={12} color="red" /></LogoBadge>,
   Hero: () => (
     <>
