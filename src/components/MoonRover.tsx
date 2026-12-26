@@ -1,6 +1,7 @@
-import Decoration from "../seasonal/Decoration";
+import Decoration, { activeTheme } from "../seasonal/Decoration";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import type { RobotOutfit } from "../seasonal/robot";
 import { createMoonScene, sceneWidth, sceneHeight, stillTime } from "./moonRoverScene";
 
 export default function MoonRover() {
@@ -12,8 +13,11 @@ export default function MoonRover() {
   useEffect(() => {
     const frame = canvas.current;
     if (!frame) return;
-    const draw = createMoonScene(frame);
-    if (!draw) return;
+    const drawScene = createMoonScene(frame);
+    if (!drawScene) return;
+    let outfit: RobotOutfit | undefined;
+    let mounted = true;
+    const draw = (time: number) => drawScene(time, outfit);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
@@ -30,7 +34,7 @@ export default function MoonRover() {
     function paint(now: number) {
       animation = requestAnimationFrame(paint);
       if (now - lastPaint < 30) return;
-      draw?.(sceneTime(now));
+      draw(sceneTime(now));
       lastPaint = now;
     }
 
@@ -44,7 +48,7 @@ export default function MoonRover() {
       }
       cancelAnimationFrame(animation);
       if (!inView) return;
-      draw?.(sceneTime(now));
+      draw(sceneTime(now));
       lastPaint = now;
       if (playing) animation = requestAnimationFrame(paint);
     }
@@ -54,7 +58,7 @@ export default function MoonRover() {
       const width = Math.max(1, Math.round(frame.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
       frame.width = width;
       frame.height = Math.round(width * sceneHeight / sceneWidth);
-      draw?.(sceneTime(performance.now()));
+      draw(sceneTime(performance.now()));
     }
 
     const visibility = new IntersectionObserver(([entry]) => {
@@ -73,8 +77,14 @@ export default function MoonRover() {
     resize();
     sync();
     setReady(true);
+    void activeTheme.then((theme) => {
+      if (!mounted || !theme.robot) return;
+      outfit = theme.robot;
+      draw(sceneTime(performance.now()));
+    });
 
     return () => {
+      mounted = false;
       cancelAnimationFrame(animation);
       visibility.disconnect();
       dimensions.disconnect();
