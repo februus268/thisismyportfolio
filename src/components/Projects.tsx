@@ -39,8 +39,9 @@ const projects = [
       height: 640,
       appearance: "preview",
     },
-    url: "https://github.com/februus268/Utelity-Releases/releases/latest",
-    linkLabel: "See releases",
+    url: "https://microsoftedge.microsoft.com/addons/detail/utelity/kbpfnpdcihphplocnipmjlbbdpcfeddj",
+    linkLabel: "View release",
+    repository: "https://github.com/februus268/Utelity-Releases",
     demo: `${import.meta.env.BASE_URL}utelity_animation.html`,
   },
   {
@@ -105,7 +106,7 @@ export default function Projects() {
           <p>Tools and prototypes I’ve built to solve problems and try out ideas.</p>
         </div>
         <div className="project-list">
-          {projects.map(({ id, name, date, dateLabel, description, detail, technologies, image, url, linkLabel, demo }, index) => (
+          {projects.map(({ id, name, date, dateLabel, description, detail, technologies, image, url, linkLabel, repository, demo }, index) => (
             <article className="project-card" id={id} key={id} data-reveal>
               <ProjectArtwork image={image} name={name} index={index} />
               <div className="project-copy">
@@ -120,6 +121,11 @@ export default function Projects() {
                   <a className="project-link m-link" href={url} target="_blank" rel="noreferrer">
                     {linkLabel} <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
+                  {repository && (
+                    <a className="project-link m-link" href={repository} target="_blank" rel="noreferrer">
+                      View repository <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
                   {demo && (
                     <a className="project-link m-link" href={demo} target="_blank" rel="noreferrer">
                       Open pipeline demo <Play size={14} aria-hidden="true" />
